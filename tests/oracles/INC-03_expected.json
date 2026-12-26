@@ -1,0 +1,15 @@
+{
+  "incident_id": "INC-03",
+  "paid_orders": 500,
+  "payment_rows_total": 510,
+  "successful_payment_rows": 480,
+  "successful_unique_order_refs": 470,
+  "missing_successful_payment_refs": 30,
+  "duplicate_successful_payment_rows": 10,
+  "mismatched_amount_refs": 5,
+  "matched_unique_amount_variance_for_five_mismatches": 12.5,
+  "expected_paid_amount_total": 185171.38,
+  "successful_payment_amount_total_including_duplicates": 177117.55,
+  "net_variance_successful_amounts_minus_expected_paid_amount": -8053.83,
+  "note": "The 30 orders with PENDING payments have no successful payment reference. Duplicate rows are counted as 10 excess successful rows. The five amount mismatches are each +2.50 when comparing the first successful payment per order."
+}

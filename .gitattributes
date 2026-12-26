@@ -1,0 +1,7 @@
+# Preserve the shared synthetic dataset manifest across Windows/Linux.
+data/raw/** -text
+data/scenarios/** -text
+data/scenario_index.csv -text
+config/** -text
+contracts/** -text
+tests/oracles/** -text

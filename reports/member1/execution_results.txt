@@ -1,0 +1,16 @@
+SHARED INPUT HASHES PASS: 33
+pipeline_runs: 6 rows
+pipeline_tasks: 22 rows
+pipeline_logs: 6 rows
+orders: 500 rows
+payments: 500 rows
+inventory: 80 rows
+data_quality: 11 rows
+BASELINE SCHEMA PASS: 3 tables
+SCHEMA DRIFT: {'file': 'source_schema_drift.csv', 'rows': 500, 'missing_fields': ['order_date'], 'added_fields': ['order_timestamp'], 'type_changed_fields': {'quantity': {'expected': 'integer', 'actual': 'string'}}, 'invalid_values': {}, 'duplicate_key_rows': 0, 'compatible': False}
+LATE ARRIVALS: 20
+PARTIAL LOAD PASS: initial 320 rollback 320 recovered 500
+A1 RETRY PASS: 500 duplicate input rows; replay inserted 0
+LATE BACKFILL PASS: 20 staged; no publication
+APPROVED LOCAL DEMO COMPLETE
+RAW AND SHARED INPUTS UNCHANGED

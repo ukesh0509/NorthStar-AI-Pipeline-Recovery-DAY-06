@@ -1,0 +1,40 @@
+{
+  "project": "Day 06 - AI-Powered Autonomous Data Pipeline Recovery & Reliability Platform",
+  "dataset_version": "1.0.0",
+  "random_seed": 606,
+  "source_paths": {
+    "pipeline_runs": "data/raw/pipeline_runs.csv",
+    "pipeline_tasks": "data/raw/pipeline_tasks.csv",
+    "pipeline_logs": "data/raw/pipeline_logs.csv",
+    "orders": "data/raw/orders_batch.csv",
+    "payments": "data/raw/payments_batch.csv",
+    "inventory": "data/raw/inventory_snapshot.csv",
+    "data_quality": "data/raw/data_quality_results.csv",
+    "schema_contract": "config/schema_contract.json"
+  },
+  "expected_thresholds": {
+    "max_reject_rate": 0.02,
+    "max_duplicate_order_ids": 0,
+    "max_missing_payment_refs": 0,
+    "max_payment_amount_variance": 0.01,
+    "max_late_arrival_records": 0,
+    "max_invalid_order_dates": 0,
+    "max_missing_foreign_keys": 0,
+    "max_negative_quantities": 0
+  },
+  "retry_limit": 3,
+  "watermark_field": "order_date",
+  "allowed_recovery_operations": [
+    "quarantine_invalid_rows",
+    "deduplicate_staging_by_order_id",
+    "replay_batch_to_temporary_target",
+    "backfill_late_records_to_staging",
+    "reconcile_payment_references"
+  ],
+  "safety": {
+    "raw_files_read_only": true,
+    "write_recovery_to_separate_location": true,
+    "human_approval_required_for_state_changes": true,
+    "ai_must_not_execute_sql_or_shell": true
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "shared_input_files_verified": 33,
+  "baseline_schemas": [
+    {
+      "file": "orders_batch.csv",
+      "rows": 500,
+      "missing_fields": [],
+      "added_fields": [],
+      "type_changed_fields": {},
+      "invalid_values": {},
+      "duplicate_key_rows": 0,
+      "compatible": true
+    },
+    {
+      "file": "payments_batch.csv",
+      "rows": 500,
+      "missing_fields": [],
+      "added_fields": [],
+      "type_changed_fields": {},
+      "invalid_values": {},
+      "duplicate_key_rows": 0,
+      "compatible": true
+    },
+    {
+      "file": "inventory_snapshot.csv",
+      "rows": 80,
+      "missing_fields": [],
+      "added_fields": [],
+      "type_changed_fields": {},
+      "invalid_values": {},
+      "duplicate_key_rows": 0,
+      "compatible": true
+    }
+  ],
+  "drift": {
+    "file": "source_schema_drift.csv",
+    "rows": 500,
+    "missing_fields": [
+      "order_date"
+    ],
+    "added_fields": [
+      "order_timestamp"
+    ],
+    "type_changed_fields": {
+      "quantity": {
+        "expected": "integer",
+        "actual": "string"
+      }
+    },
+    "invalid_values": {},
+    "duplicate_key_rows": 0,
+    "compatible": false
+  },
+  "drift_decision": "STOP_OR_QUARANTINE; mapping requires approval",
+  "late_arrival_candidates": 20,
+  "watermark": "2026-12-25T23:59:59+00:00"
+}

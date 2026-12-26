@@ -1,0 +1,7 @@
+incident_id,scenario_folder,primary_owner,oracle
+INC-01,INC-01_Partial_Load,Member 1 + Member 2,tests/oracles/INC-01_expected.json
+INC-02,INC-02_Duplicate_Batch,Member 1 + Member 2,tests/oracles/INC-02_expected.json
+INC-03,INC-03_Payment_Mismatch,Member 2,tests/oracles/INC-03_expected.json
+INC-04,INC-04_Schema_Drift,Member 1 + Member 2,tests/oracles/INC-04_expected.json
+INC-05,INC-05_Late_Arrivals,Member 1 + Member 2,tests/oracles/INC-05_expected.json
+INC-06,INC-06_Quality_Breach,Member 2,tests/oracles/INC-06_expected.json
