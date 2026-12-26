@@ -1,0 +1,27 @@
+{
+  "incident_id": "INC-05",
+  "action_id": "INC-05-A2",
+  "before_metrics": {
+    "total": 20,
+    "valid": 20,
+    "invalid": 0,
+    "duplicates": 0,
+    "unique_keys": 20
+  },
+  "after_metrics": {
+    "total": 20,
+    "valid": 20,
+    "invalid": 0,
+    "duplicates": 0,
+    "unique_keys": 20
+  },
+  "checks_passed": [
+    "all_late_keys_staged",
+    "no_duplicates",
+    "not_already_in_baseline",
+    "rows_valid"
+  ],
+  "checks_failed": [],
+  "recovery_status": "RESOLVED",
+  "verification_timestamp": "2026-12-26T11:43:48.819871+00:00"
+}

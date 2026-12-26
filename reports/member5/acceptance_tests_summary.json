@@ -1,0 +1,61 @@
+{
+  "member": "Member 5 - Testing, Audit & Quality",
+  "mandatory_acceptance_tests": [
+    {
+      "id": "AT-01",
+      "requirement": "Replay one batch twice and prove that the target does not gain duplicate business records.",
+      "incident": "INC-02",
+      "test_function": "tests/member5/test_recovery.py::test_acceptance_01_idempotent_duplicate_recovery",
+      "verified_outcome": "1000 input rows -> 500 unique order_id keys, 0 duplicates across repeated runs."
+    },
+    {
+      "id": "AT-02",
+      "requirement": "Simulate a partial load and demonstrate a safe restart or staging-table recovery.",
+      "incident": "INC-01",
+      "test_function": "tests/member5/test_recovery.py::test_acceptance_02_partial_load_safe_restart",
+      "verified_outcome": "320 loaded + 180 unconfirmed rows replayed into staging -> 500 unique keys, 0 duplicates."
+    },
+    {
+      "id": "AT-03",
+      "requirement": "Introduce a schema change and show the detected difference.",
+      "incident": "INC-04",
+      "test_function": "tests/member5/test_incidents.py::test_acceptance_03_schema_drift_blocks_execution",
+      "verified_outcome": "Detects removed order_date, added order_timestamp, quantity integer->string; execution blocked."
+    },
+    {
+      "id": "AT-04",
+      "requirement": "Create a payment mismatch and show the exact reconciliation variance.",
+      "incident": "INC-03",
+      "test_function": "tests/member5/test_incidents.py::test_all_six_incidents_detected_and_match_oracles",
+      "verified_outcome": "30 missing refs, 10 duplicate rows, 5 amount mismatches (+12.50), net variance -8053.83."
+    },
+    {
+      "id": "AT-05",
+      "requirement": "Create late-arriving records and show how the watermark/backfill logic handles them.",
+      "incident": "INC-05",
+      "test_function": "tests/member5/test_recovery.py::test_acceptance_05_late_arrival_watermark_backfill",
+      "verified_outcome": "20 late-arriving rows staged in isolation without reloading full history or duplicating baseline."
+    },
+    {
+      "id": "AT-06",
+      "requirement": "Run post-recovery checks and show before/after evidence for at least two recovery simulations.",
+      "incident": "INC-01, INC-02, INC-05, INC-06",
+      "test_function": "tests/member5/test_recovery.py::test_acceptance_06_post_recovery_checks_and_raw_unchanged",
+      "verified_outcome": "All 4 simulations reach RESOLVED with before/after metrics; raw data SHA-256 hashes unchanged."
+    },
+    {
+      "id": "AT-07",
+      "requirement": "Disable or make the AI service unavailable and prove that deterministic detection, metrics, and the incident dashboard still work.",
+      "incident": "ALL",
+      "test_function": "tests/member5/test_ai_fallback.py",
+      "verified_outcome": "AI ConnectionError/unsafe/override falls back cleanly; Streamlit app renders with 0 exceptions."
+    },
+    {
+      "id": "AT-08",
+      "requirement": "Provide one example where the AI's proposed action is rejected or requires human approval.",
+      "incident": "INC-02, INC-04",
+      "test_function": "tests/member5/test_recovery.py::test_acceptance_08_human_approval_gate_and_audit_trail",
+      "verified_outcome": "PENDING, REJECTED, blank-approver, and non-allowlisted INC-04 actions are blocked and audited."
+    }
+  ]
+}
