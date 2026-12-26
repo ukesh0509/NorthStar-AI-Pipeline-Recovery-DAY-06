@@ -1,0 +1,12 @@
+run_id,rule_name,checked_count,failed_count,status
+RUN-INC-01,source_to_target_count_match,500,180,FAIL
+RUN-INC-02,unique_order_id,1000,500,FAIL
+RUN-INC-03,successful_payment_reference_coverage,500,30,FAIL
+RUN-INC-03,duplicate_successful_payment_reference,480,10,FAIL
+RUN-INC-03,payment_amount_match,470,5,FAIL
+RUN-INC-04,schema_contract_match,8,2,FAIL
+RUN-INC-05,watermark_no_late_arrivals,20,20,FAIL
+RUN-INC-06,valid_order_date,500,10,FAIL
+RUN-INC-06,customer_foreign_key_present,500,8,FAIL
+RUN-INC-06,product_foreign_key_present,500,7,FAIL
+RUN-INC-06,quantity_non_negative,500,5,FAIL

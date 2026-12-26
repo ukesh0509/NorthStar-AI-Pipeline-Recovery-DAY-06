@@ -1,0 +1,94 @@
+{
+  "approval": "Nimmanapalli Ukesh Reddy",
+  "sandbox": "C:\\Users\\ukesh\\Documents\\Day06_Member1_Starter\\data\\recovery\\member1\\approved_de74q7bl",
+  "partial_load": {
+    "source_rows": 500,
+    "initial": {
+      "batch_id": "partial-fixture",
+      "input_rows": 320,
+      "unique_input_rows": 320,
+      "duplicate_input_rows": 0,
+      "before_rows": 0,
+      "inserted_rows": 320,
+      "existing_keys_skipped": 0,
+      "after_rows": 320,
+      "status": "COMMITTED"
+    },
+    "missing_rows": 180,
+    "rollback_rows": 320,
+    "recovered": {
+      "batch_id": "replay-missing",
+      "input_rows": 180,
+      "unique_input_rows": 180,
+      "duplicate_input_rows": 0,
+      "before_rows": 320,
+      "inserted_rows": 180,
+      "existing_keys_skipped": 0,
+      "after_rows": 500,
+      "status": "COMMITTED"
+    },
+    "rerun": {
+      "batch_id": "replay-missing",
+      "input_rows": 180,
+      "unique_input_rows": 180,
+      "duplicate_input_rows": 0,
+      "before_rows": 500,
+      "inserted_rows": 0,
+      "existing_keys_skipped": 180,
+      "after_rows": 500,
+      "status": "REPLAY_SKIPPED"
+    }
+  },
+  "duplicate_batch": {
+    "first": {
+      "batch_id": "BATCH-20261226-02",
+      "input_rows": 1000,
+      "unique_input_rows": 500,
+      "duplicate_input_rows": 500,
+      "before_rows": 0,
+      "inserted_rows": 500,
+      "existing_keys_skipped": 0,
+      "after_rows": 500,
+      "status": "COMMITTED"
+    },
+    "rerun": {
+      "batch_id": "BATCH-20261226-02",
+      "input_rows": 1000,
+      "unique_input_rows": 500,
+      "duplicate_input_rows": 500,
+      "before_rows": 500,
+      "inserted_rows": 0,
+      "existing_keys_skipped": 500,
+      "after_rows": 500,
+      "status": "REPLAY_SKIPPED"
+    }
+  },
+  "late_arrivals": {
+    "watermark": "2026-12-25T23:59:59+00:00",
+    "candidate_rows": 20,
+    "backfill": {
+      "batch_id": "late-backfill",
+      "input_rows": 20,
+      "unique_input_rows": 20,
+      "duplicate_input_rows": 0,
+      "before_rows": 0,
+      "inserted_rows": 20,
+      "existing_keys_skipped": 0,
+      "after_rows": 20,
+      "status": "COMMITTED"
+    },
+    "rerun": {
+      "batch_id": "late-backfill",
+      "input_rows": 20,
+      "unique_input_rows": 20,
+      "duplicate_input_rows": 0,
+      "before_rows": 20,
+      "inserted_rows": 0,
+      "existing_keys_skipped": 20,
+      "after_rows": 20,
+      "status": "REPLAY_SKIPPED"
+    },
+    "published": false,
+    "watermark_advanced": false
+  }
+}

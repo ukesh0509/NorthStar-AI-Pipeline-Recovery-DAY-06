@@ -1,0 +1,17 @@
+test_baseline_counts (__main__.Member1Tests.test_baseline_counts) ... ok
+test_conflicting_duplicates (__main__.Member1Tests.test_conflicting_duplicates) ... ok
+test_cross_batch_conflicts_and_rollback (__main__.Member1Tests.test_cross_batch_conflicts_and_rollback) ... ok
+test_demo_scenarios (__main__.Member1Tests.test_demo_scenarios) ... ok
+test_generator_reproduces_shared_data (__main__.Member1Tests.test_generator_reproduces_shared_data) ... ok
+test_late_arrivals (__main__.Member1Tests.test_late_arrivals) ... ok
+test_no_approval (__main__.Member1Tests.test_no_approval) ... ok
+test_outside_sandbox_blocked (__main__.Member1Tests.test_outside_sandbox_blocked) ... ok
+test_quality_invalid_values (__main__.Member1Tests.test_quality_invalid_values) ... ok
+test_run_summary (__main__.Member1Tests.test_run_summary) ... ok
+test_schema_drift (__main__.Member1Tests.test_schema_drift) ... ok
+test_shared_asset_hashes (__main__.Member1Tests.test_shared_asset_hashes) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.030s
+
+OK

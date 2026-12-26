@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-02",
+  "input_rows": 1000,
+  "unique_order_ids": 500,
+  "duplicate_rows": 500,
+  "safe_demo_recovery": "Deduplicate staging rows by order_id, then compare stable row values before loading.",
+  "verification": "Second replay must not increase target unique order count beyond 500."
+}

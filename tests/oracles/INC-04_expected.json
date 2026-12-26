@@ -1,0 +1,16 @@
+{
+  "incident_id": "INC-04",
+  "removed_expected_field": [
+    "order_date"
+  ],
+  "added_source_field": [
+    "order_timestamp"
+  ],
+  "type_changed_fields": {
+    "quantity": {
+      "expected": "integer",
+      "actual": "string"
+    }
+  },
+  "expected_decision": "Stop or quarantine incompatible input; map/parse only after an approved compatibility rule."
+}

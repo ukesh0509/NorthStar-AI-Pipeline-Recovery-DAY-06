@@ -1,0 +1,11 @@
+{
+  "incident_id": "INC-06",
+  "input_rows": 500,
+  "invalid_rows_total": 30,
+  "valid_rows": 470,
+  "invalid_order_dates": 10,
+  "missing_customer_keys": 8,
+  "missing_product_keys": 7,
+  "negative_quantities": 5,
+  "expected_decision": "Quarantine invalid rows; keep raw input unchanged; load only validated rows after thresholds and approval checks."
+}

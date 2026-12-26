@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/day06/incident-report.schema.json",
+  "title": "Day 06 Incident Report",
+  "type": "object",
+  "required": [
+    "incident_id",
+    "summary",
+    "evidence_refs",
+    "likely_cause",
+    "recommended_actions",
+    "risks",
+    "confidence"
+  ],
+  "properties": {
+    "incident_id": {
+      "type": "string",
+      "pattern": "^INC-0[1-6]$"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "likely_cause": {
+      "type": "string"
+    },
+    "recommended_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ]
+    },
+    "hypothesis_label": {
+      "type": "string",
+      "default": "AI-generated hypothesis; verify against deterministic evidence."
+    }
+  },
+  "additionalProperties": false
+}

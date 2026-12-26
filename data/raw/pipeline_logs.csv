@@ -1,0 +1,7 @@
+timestamp,run_id,stage,severity,error_code,message
+2026-12-26T05:16:20Z,RUN-INC-01,load,ERROR,LOAD_PARTIAL_180,Target load stopped after 320 of 500 source rows; 180 rows remain unconfirmed.
+2026-12-26T05:27:10Z,RUN-INC-02,retry,WARNING,RETRY_AFTER_TIMEOUT,Batch BATCH-20261226-02 was submitted again after timeout; target contains repeated order keys.
+2026-12-26T05:39:45Z,RUN-INC-03,reconcile,ERROR,PAYMENT_RECON_MISMATCH,"500 paid orders compared with successful payment references; missing, duplicate and amount-mismatch candidates found."
+2026-12-26T05:51:03Z,RUN-INC-04,schema_validate,ERROR,SCHEMA_DRIFT_02,Expected order_date field is absent; source field order_timestamp detected. quantity arrived as string instead of integer.
+2026-12-26T06:02:18Z,RUN-INC-05,watermark_check,WARNING,LATE_ARRIVAL_20,20 arriving records have event dates earlier than the last successful watermark.
+2026-12-26T06:13:40Z,RUN-INC-06,quality_check,WARNING,QUALITY_THRESHOLD_BREACH,"Quality thresholds exceeded for invalid dates, missing foreign keys and negative quantities; valid rows isolated from invalid rows."

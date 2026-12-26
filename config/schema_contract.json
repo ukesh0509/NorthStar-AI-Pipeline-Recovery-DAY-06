@@ -1,0 +1,46 @@
+{
+  "contract_version": "1.0",
+  "description": "Expected source schema for the Day 06 synthetic pipeline inputs.",
+  "tables": {
+    "orders_batch.csv": {
+      "columns": {
+        "order_id": "string",
+        "customer_id": "string",
+        "product_id": "string",
+        "order_date": "date",
+        "quantity": "integer",
+        "unit_price": "decimal(10,2)",
+        "discount": "decimal(10,2)",
+        "source_system": "string"
+      },
+      "primary_key": [
+        "order_id"
+      ]
+    },
+    "payments_batch.csv": {
+      "columns": {
+        "payment_id": "string",
+        "order_id": "string",
+        "amount": "decimal(10,2)",
+        "payment_status": "string",
+        "payment_time": "timestamp"
+      },
+      "primary_key": [
+        "payment_id"
+      ]
+    },
+    "inventory_snapshot.csv": {
+      "columns": {
+        "product_id": "string",
+        "snapshot_date": "date",
+        "available_quantity": "integer",
+        "warehouse_id": "string"
+      },
+      "primary_key": [
+        "product_id",
+        "snapshot_date",
+        "warehouse_id"
+      ]
+    }
+  }
+}

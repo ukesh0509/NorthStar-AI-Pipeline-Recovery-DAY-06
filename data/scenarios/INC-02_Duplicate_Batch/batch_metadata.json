@@ -1,0 +1,8 @@
+{
+  "batch_id": "BATCH-20261226-02",
+  "attempts": 2,
+  "retry_reason": "Simulated timeout",
+  "business_key": [
+    "order_id"
+  ]
+}
