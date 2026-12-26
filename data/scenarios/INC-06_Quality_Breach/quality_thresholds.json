@@ -1,0 +1,12 @@
+{
+  "max_invalid_order_dates": 0,
+  "max_missing_customer_keys": 0,
+  "max_missing_product_keys": 0,
+  "max_negative_quantities": 0,
+  "expected_counts": {
+    "invalid_order_dates": 10,
+    "missing_customer_keys": 8,
+    "missing_product_keys": 7,
+    "negative_quantities": 5
+  }
+}

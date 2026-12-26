@@ -1,0 +1,7 @@
+{
+  "incident_id": "INC-05",
+  "late_arrival_records": 20,
+  "event_dates_before_watermark": 20,
+  "arrival_after_watermark": 20,
+  "expected_decision": "Controlled backfill into isolated staging, deduplicate by order_id, validate, then request approval before publish."
+}

@@ -1,0 +1,5 @@
+incident,status,before,after
+INC-01,RESOLVED,"{'total': 320, 'valid': 320, 'invalid': 0, 'duplicates': 0, 'unique_keys': 320}","{'total': 500, 'valid': 500, 'invalid': 0, 'duplicates': 0, 'unique_keys': 500}"
+INC-02,RESOLVED,"{'total': 1000, 'valid': 1000, 'invalid': 0, 'duplicates': 500, 'unique_keys': 500}","{'total': 500, 'valid': 500, 'invalid': 0, 'duplicates': 0, 'unique_keys': 500}"
+INC-05,RESOLVED,"{'total': 20, 'valid': 20, 'invalid': 0, 'duplicates': 0, 'unique_keys': 20}","{'total': 20, 'valid': 20, 'invalid': 0, 'duplicates': 0, 'unique_keys': 20}"
+INC-06,RESOLVED,"{'total': 500, 'valid': 470, 'invalid': 30, 'duplicates': 0, 'unique_keys': 500}","{'total': 470, 'valid': 470, 'invalid': 0, 'duplicates': 0, 'unique_keys': 470, 'quarantined': 30}"

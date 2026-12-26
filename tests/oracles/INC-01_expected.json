@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-01",
+  "source_rows": 500,
+  "loaded_rows": 320,
+  "unconfirmed_rows": 180,
+  "expected_status": "FAILED_PARTIAL_LOAD",
+  "safe_demo_recovery": "Replay only unconfirmed rows into a temporary target after checking order_id keys.",
+  "verification": "Temporary target should contain 500 unique order_id values after controlled replay."
+}

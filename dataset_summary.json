@@ -1,0 +1,23 @@
+{
+  "dataset_pack": "Day06_Shared_Data_Pack",
+  "seed": 606,
+  "generated_date": "2026-12-26",
+  "baseline": {
+    "orders": 500,
+    "payments": 500,
+    "inventory_products": 80,
+    "pipeline_runs": 6,
+    "pipeline_tasks": 22,
+    "pipeline_logs": 6,
+    "quality_results": 11
+  },
+  "incidents": [
+    "INC-01",
+    "INC-02",
+    "INC-03",
+    "INC-04",
+    "INC-05",
+    "INC-06"
+  ],
+  "files_required_present": true
+}

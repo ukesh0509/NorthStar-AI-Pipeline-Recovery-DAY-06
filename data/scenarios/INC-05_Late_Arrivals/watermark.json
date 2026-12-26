@@ -1,0 +1,5 @@
+{
+  "watermark_field": "order_date",
+  "last_successful_watermark": "2026-12-25T23:59:59Z",
+  "arrival_cutoff": "2026-12-26T00:00:00Z"
+}

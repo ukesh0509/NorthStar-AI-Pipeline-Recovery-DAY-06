@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/day06/recovery-action.schema.json",
+  "title": "Day 06 Recovery Action",
+  "type": "object",
+  "required": [
+    "action_id",
+    "incident_id",
+    "purpose",
+    "preconditions",
+    "expected_result",
+    "risk",
+    "rollback_or_containment",
+    "requires_human_approval"
+  ],
+  "properties": {
+    "action_id": {
+      "type": "string"
+    },
+    "incident_id": {
+      "type": "string",
+      "pattern": "^INC-0[1-6]$"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_result": {
+      "type": "string"
+    },
+    "risk": {
+      "type": "string"
+    },
+    "rollback_or_containment": {
+      "type": "string"
+    },
+    "requires_human_approval": {
+      "type": "boolean"
+    },
+    "action_status": {
+      "type": "string",
+      "enum": [
+        "PROPOSED",
+        "APPROVED",
+        "REJECTED",
+        "EXECUTED",
+        "VERIFIED",
+        "FAILED"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
