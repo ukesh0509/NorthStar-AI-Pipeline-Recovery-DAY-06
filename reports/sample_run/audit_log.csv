@@ -1,0 +1,21 @@
+approval_id,incident_id,action_id,approver,decision,status,timestamp,input_batch,before_metrics,after_metrics,outcome
+APR-b2671e2a,INC-01,INC-01-A2,,PENDING,PENDING,2026-12-26T08:51:41.633541+00:00,INC-01_Partial_Load,,,
+APR-b2671e2a,INC-01,INC-01-A2,SCRIPTED TEST,APPROVED,APPROVED,2026-12-26T08:51:41.641837+00:00,INC-01_Partial_Load,,,
+APR-b2671e2a,INC-01,INC-01-A2,SCRIPTED TEST,APPROVED,EXECUTED,2026-12-26T08:51:41.661702+00:00,INC-01_Partial_Load,"{""total"": 320, ""valid"": 320, ""invalid"": 0, ""duplicates"": 0, ""unique_keys"": 320}","{""total"": 500, ""valid"": 500, ""invalid"": 0, ""duplicates"": 0, ""unique_keys"": 500}",RESOLVED
+APR-b406be2b,INC-02,INC-02-A2,,PENDING,PENDING,2026-12-26T08:51:41.663221+00:00,INC-02_Duplicate_Batch,,,
+APR-b406be2b,INC-02,INC-02-A2,SCRIPTED TEST,APPROVED,APPROVED,2026-12-26T08:51:41.665948+00:00,INC-02_Duplicate_Batch,,,
+APR-b406be2b,INC-02,INC-02-A2,SCRIPTED TEST,APPROVED,EXECUTED,2026-12-26T08:51:41.680210+00:00,INC-02_Duplicate_Batch,"{""total"": 1000, ""valid"": 1000, ""invalid"": 0, ""duplicates"": 500, ""unique_keys"": 500}","{""total"": 500, ""valid"": 500, ""invalid"": 0, ""duplicates"": 0, ""unique_keys"": 500}",RESOLVED
+APR-71335eea,INC-05,INC-05-A2,,PENDING,PENDING,2026-12-26T08:51:41.681765+00:00,INC-05_Late_Arrivals,,,
+APR-71335eea,INC-05,INC-05-A2,SCRIPTED TEST,APPROVED,APPROVED,2026-12-26T08:51:41.684650+00:00,INC-05_Late_Arrivals,,,
+APR-71335eea,INC-05,INC-05-A2,SCRIPTED TEST,APPROVED,EXECUTED,2026-12-26T08:51:41.698079+00:00,INC-05_Late_Arrivals,"{""total"": 20, ""valid"": 20, ""invalid"": 0, ""duplicates"": 0, ""unique_keys"": 20}","{""total"": 20, ""valid"": 20, ""invalid"": 0, ""duplicates"": 0, ""unique_keys"": 20}",RESOLVED
+APR-21717971,INC-06,INC-06-A2,,PENDING,PENDING,2026-12-26T08:51:41.699522+00:00,INC-06_Quality_Breach,,,
+APR-21717971,INC-06,INC-06-A2,SCRIPTED TEST,APPROVED,APPROVED,2026-12-26T08:51:41.702286+00:00,INC-06_Quality_Breach,,,
+APR-21717971,INC-06,INC-06-A2,SCRIPTED TEST,APPROVED,EXECUTED,2026-12-26T08:51:41.717033+00:00,INC-06_Quality_Breach,"{""total"": 500, ""valid"": 470, ""invalid"": 30, ""duplicates"": 0, ""unique_keys"": 500}","{""total"": 470, ""valid"": 470, ""invalid"": 0, ""duplicates"": 0, ""unique_keys"": 470, ""quarantined"": 30}",RESOLVED
+APR-2b14d118,INC-02,INC-02-A2,,PENDING,PENDING,2026-12-26T08:51:41.718475+00:00,INC-02_Duplicate_Batch,,,
+APR-2b14d118,INC-02,INC-02-A2,SCRIPTED TEST,REJECTED,REJECTED,2026-12-26T08:51:41.721174+00:00,INC-02_Duplicate_Batch,,,
+APR-f9f349bc,INC-01,INC-01-A2,,PENDING,PENDING,2026-12-26T08:58:34.120049+00:00,INC-01_Partial_Load,,,
+APR-f9f349bc,INC-01,INC-01-A2,SCRIPTED TEST,APPROVED,APPROVED,2026-12-26T08:58:34.181384+00:00,INC-01_Partial_Load,,,
+APR-f9f349bc,INC-01,INC-01-A2,SCRIPTED TEST,APPROVED,FAILED,2026-12-26T08:58:34.219524+00:00,INC-01_Partial_Load,,,[Errno 2] No such file or directory: 'E:\\Placement\\HCL\\Hackthon\\H6\\data\\scenarios\\INC-01_Partial_Load\\source_orders.csv'
+APR-38639b4e,INC-01,INC-01-A2,,PENDING,PENDING,2026-12-26T08:59:12.227909+00:00,INC-01_Partial_Load,,,
+APR-38639b4e,INC-01,INC-01-A2,SCRIPTED TEST,APPROVED,APPROVED,2026-12-26T08:59:12.292997+00:00,INC-01_Partial_Load,,,
+APR-38639b4e,INC-01,INC-01-A2,SCRIPTED TEST,APPROVED,FAILED,2026-12-26T08:59:12.332332+00:00,INC-01_Partial_Load,,,[Errno 2] No such file or directory: 'E:\\Placement\\HCL\\Hackthon\\H6\\data\\scenarios\\INC-01_Partial_Load\\source_orders.csv'

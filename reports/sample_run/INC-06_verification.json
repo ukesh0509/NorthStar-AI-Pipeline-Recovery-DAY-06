@@ -1,0 +1,26 @@
+{
+  "incident_id": "INC-06",
+  "action_id": "INC-06-A2",
+  "before_metrics": {
+    "total": 500,
+    "valid": 470,
+    "invalid": 30,
+    "duplicates": 0,
+    "unique_keys": 500
+  },
+  "after_metrics": {
+    "total": 470,
+    "valid": 470,
+    "invalid": 0,
+    "duplicates": 0,
+    "unique_keys": 470,
+    "quarantined": 30
+  },
+  "checks_passed": [
+    "no_invalid_in_staging",
+    "every_row_accounted_for"
+  ],
+  "checks_failed": [],
+  "recovery_status": "RESOLVED",
+  "verification_timestamp": "2026-12-26T08:51:41.716878+00:00"
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "action_id": "INC-01-A1",
+    "incident_id": "INC-01",
+    "purpose": "Compare source and loaded order_id keys",
+    "preconditions": [
+      "Source and partial target readable"
+    ],
+    "expected_result": "Unconfirmed rows identified",
+    "risk": "LOW",
+    "rollback_or_containment": "Read-only, no rollback needed",
+    "requires_human_approval": false,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "INC-01-A2",
+    "incident_id": "INC-01",
+    "purpose": "Replay only unconfirmed rows to a temporary target",
+    "preconditions": [
+      "Key comparison reviewed"
+    ],
+    "expected_result": "One row per source order_id",
+    "risk": "MEDIUM: duplicate load",
+    "rollback_or_containment": "Delete the staging output; raw data is untouched",
+    "requires_human_approval": true,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "INC-02-A1",
+    "incident_id": "INC-02",
+    "purpose": "Find repeated order_id values and compare row values",
+    "preconditions": [
+      "Retried batch readable"
+    ],
+    "expected_result": "Duplicates and conflicts listed",
+    "risk": "LOW",
+    "rollback_or_containment": "Read-only, no rollback needed",
+    "requires_human_approval": false,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "INC-02-A2",
+    "incident_id": "INC-02",
+    "purpose": "Deduplicate staging by order_id (idempotent rerun)",
+    "preconditions": [
+      "No conflicting duplicate rows"
+    ],
+    "expected_result": "One row per order_id",
+    "risk": "MEDIUM: wrong row kept",
+    "rollback_or_containment": "Delete the staging output; raw data is untouched",
+    "requires_human_approval": true,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "INC-03-A1",
+    "incident_id": "INC-03",
+    "purpose": "List missing, duplicate and mismatched payment references",
+    "preconditions": [
+      "Orders and payments readable"
+    ],
+    "expected_result": "Exception list",
+    "risk": "LOW",
+    "rollback_or_containment": "Read-only, no rollback needed",
+    "requires_human_approval": false,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "INC-03-A2",
+    "incident_id": "INC-03",
+    "purpose": "Escalate exceptions to finance; never edit amounts or invent payments",
+    "preconditions": [
+      "Exception list reviewed"
+    ],
+    "expected_result": "Each exception has an owner",
+    "risk": "HIGH: financial accuracy",
+    "rollback_or_containment": "Keep affected orders on hold",
+    "requires_human_approval": true,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "INC-04-A1",
+    "incident_id": "INC-04",
+    "purpose": "Compare source columns and types with the contract",
+    "preconditions": [
+      "Schema contract available"
+    ],
+    "expected_result": "Drift list",
+    "risk": "LOW",
+    "rollback_or_containment": "Read-only, no rollback needed",
+    "requires_human_approval": false,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "INC-04-A2",
+    "incident_id": "INC-04",
+    "purpose": "Map order_timestamp to order_date and cast quantity in staging",
+    "preconditions": [
+      "Mapping owner agrees"
+    ],
+    "expected_result": "Rows pass contract validation",
+    "risk": "MEDIUM: bad conversion",
+    "rollback_or_containment": "Delete the staging output; raw data is untouched",
+    "requires_human_approval": true,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "INC-05-A1",
+    "incident_id": "INC-05",
+    "purpose": "Select records earlier than the watermark",
+    "preconditions": [
+      "Watermark available"
+    ],
+    "expected_result": "Late records listed",
+    "risk": "LOW",
+    "rollback_or_containment": "Read-only, no rollback needed",
+    "requires_human_approval": false,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "INC-05-A2",
+    "incident_id": "INC-05",
+    "purpose": "Backfill only late records into staging",
+    "preconditions": [
+      "No conflicting order_id"
+    ],
+    "expected_result": "Late rows staged once; history not reloaded",
+    "risk": "MEDIUM: double counting",
+    "rollback_or_containment": "Delete the staging output; raw data is untouched",
+    "requires_human_approval": true,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "INC-06-A1",
+    "incident_id": "INC-06",
+    "purpose": "Run quality rules on the batch",
+    "preconditions": [
+      "Quality batch readable"
+    ],
+    "expected_result": "Invalid rows identified",
+    "risk": "LOW",
+    "rollback_or_containment": "Read-only, no rollback needed",
+    "requires_human_approval": false,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "INC-06-A2",
+    "incident_id": "INC-06",
+    "purpose": "Quarantine invalid rows and stage valid rows",
+    "preconditions": [
+      "Rule results reviewed"
+    ],
+    "expected_result": "Staging has no invalid rows",
+    "risk": "MEDIUM: valid data excluded",
+    "rollback_or_containment": "Delete the staging output; raw data is untouched",
+    "requires_human_approval": true,
+    "action_status": "PROPOSED"
+  }
+]
