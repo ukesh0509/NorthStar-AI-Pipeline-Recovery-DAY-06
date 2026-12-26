@@ -1,0 +1,29 @@
+{
+  "incident_id": "INC-04",
+  "summary": "Schema contract mismatch: 1 expected field(s) are missing, 1 source field(s) are added, and 1 field type(s) changed.",
+  "evidence_refs": [
+    "config/schema_contract.json#tables.orders_batch.csv",
+    "data/raw/data_quality_results.csv#rule_name=schema_contract_match",
+    "data/raw/pipeline_logs.csv#error_code=SCHEMA_DRIFT_02",
+    "data/raw/pipeline_runs.csv#run_id=RUN-INC-04",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T01",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T02",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T03",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T04",
+    "data/scenarios/INC-04_Schema_Drift/source_schema.json",
+    "data/scenarios/INC-04_Schema_Drift/source_schema_drift.csv"
+  ],
+  "likely_cause": "The schema validation failure suggests an incompatible source change; the new timestamp field may replace the old date field, but semantic equivalence is not proven.",
+  "recommended_actions": [
+    "BLOCKED: operation is outside the configured allowlist; no state-changing recovery is authorized.",
+    "Hold the incompatible batch and request confirmation of the field mapping and quantity type from the source owner.",
+    "Keep the schema conversion blocked until the operation is explicitly allowlisted and human-approved.",
+    "If authorization is later granted, test conversion on a staging copy and rerun schema checks before considering publication."
+  ],
+  "risks": [
+    "A guessed mapping or cast can corrupt dates and quantities.",
+    "Schema recovery is not authorized by the current shared configuration."
+  ],
+  "confidence": "MEDIUM",
+  "hypothesis_label": "Rule-based fallback hypothesis; verify against deterministic evidence."
+}

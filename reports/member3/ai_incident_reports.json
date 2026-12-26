@@ -1,0 +1,170 @@
+[
+  {
+    "incident_id": "INC-01",
+    "summary": "Partial load detected: 320 of 500 source orders are present in the target; 180 are unconfirmed.",
+    "evidence_refs": [
+      "data/raw/data_quality_results.csv#rule_name=source_to_target_count_match",
+      "data/raw/pipeline_logs.csv#error_code=LOAD_PARTIAL_180",
+      "data/raw/pipeline_runs.csv#run_id=RUN-INC-01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T03",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T04",
+      "data/scenarios/INC-01_Partial_Load/loaded_partial.csv",
+      "data/scenarios/INC-01_Partial_Load/not_yet_loaded.csv",
+      "data/scenarios/INC-01_Partial_Load/source_orders.csv"
+    ],
+    "likely_cause": "The failed load task and missing target keys suggest an interrupted or incomplete load; the logs do not establish the underlying infrastructure failure.",
+    "recommended_actions": [
+      "Confirm missing order keys and the original batch ID.",
+      "After human approval, replay only absent keys into a temporary target using order_id as the idempotent key.",
+      "Rerun source-to-target count and uniqueness checks; discard the temporary target if validation fails."
+    ],
+    "risks": [
+      "Blind replay can create duplicate orders.",
+      "The original target and raw source must remain unchanged."
+    ],
+    "confidence": "MEDIUM",
+    "hypothesis_label": "Rule-based fallback hypothesis; verify against deterministic evidence."
+  },
+  {
+    "incident_id": "INC-02",
+    "summary": "Duplicate batch detected: 1000 rows contain 500 unique order_id values and 500 excess duplicate rows.",
+    "evidence_refs": [
+      "data/raw/data_quality_results.csv#rule_name=unique_order_id",
+      "data/raw/pipeline_logs.csv#error_code=RETRY_AFTER_TIMEOUT",
+      "data/raw/pipeline_runs.csv#run_id=RUN-INC-02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-02-T01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-02-T02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-02-T03",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-02-T04",
+      "data/scenarios/INC-02_Duplicate_Batch/batch_metadata.json",
+      "data/scenarios/INC-02_Duplicate_Batch/retried_batch.csv"
+    ],
+    "likely_cause": "The retry-after-timeout log and duplicated business keys suggest the same batch was loaded again without an effective idempotency guard.",
+    "recommended_actions": [
+      "Confirm the retry metadata and compare duplicate rows by order_id.",
+      "After human approval, deduplicate a staging copy; stop on conflicting versions until their canonical record is confirmed.",
+      "Repeat the replay test and verify unique keys and unchanged raw input."
+    ],
+    "risks": [
+      "Selecting the wrong canonical row can discard a legitimate update.",
+      "Do not overwrite the retried source batch."
+    ],
+    "confidence": "MEDIUM",
+    "hypothesis_label": "Rule-based fallback hypothesis; verify against deterministic evidence."
+  },
+  {
+    "incident_id": "INC-03",
+    "summary": "Payment reconciliation failed: 30 paid orders lack a successful payment, 10 excess successful payment rows exist, and 5 order amounts differ.",
+    "evidence_refs": [
+      "data/raw/data_quality_results.csv#rule_name=duplicate_successful_payment_reference",
+      "data/raw/data_quality_results.csv#rule_name=payment_amount_match",
+      "data/raw/data_quality_results.csv#rule_name=successful_payment_reference_coverage",
+      "data/raw/pipeline_logs.csv#error_code=PAYMENT_RECON_MISMATCH",
+      "data/raw/pipeline_runs.csv#run_id=RUN-INC-03",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-03-T01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-03-T02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-03-T03",
+      "data/scenarios/INC-03_Payment_Mismatch/orders_batch.csv",
+      "data/scenarios/INC-03_Payment_Mismatch/payments_batch.csv"
+    ],
+    "likely_cause": "Missing successful references, repeated successful payments and amount differences suggest a reconciliation integrity problem. Provider-side causes require confirmation.",
+    "recommended_actions": [
+      "Prepare a worklist of missing, duplicate and amount-mismatched references from the deterministic report.",
+      "Request human review and confirm settlement status with the payment-source owner.",
+      "Recalculate reconciliation after verified corrections; never fabricate, delete or alter financial transactions."
+    ],
+    "risks": [
+      "Unverified adjustments could misstate revenue.",
+      "The net variance includes duplicate successful payments; preserve the source ledger."
+    ],
+    "confidence": "MEDIUM",
+    "hypothesis_label": "Rule-based fallback hypothesis; verify against deterministic evidence."
+  },
+  {
+    "incident_id": "INC-04",
+    "summary": "Schema contract mismatch: 1 expected field(s) are missing, 1 source field(s) are added, and 1 field type(s) changed.",
+    "evidence_refs": [
+      "config/schema_contract.json#tables.orders_batch.csv",
+      "data/raw/data_quality_results.csv#rule_name=schema_contract_match",
+      "data/raw/pipeline_logs.csv#error_code=SCHEMA_DRIFT_02",
+      "data/raw/pipeline_runs.csv#run_id=RUN-INC-04",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T03",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T04",
+      "data/scenarios/INC-04_Schema_Drift/source_schema.json",
+      "data/scenarios/INC-04_Schema_Drift/source_schema_drift.csv"
+    ],
+    "likely_cause": "The schema validation failure suggests an incompatible source change; the new timestamp field may replace the old date field, but semantic equivalence is not proven.",
+    "recommended_actions": [
+      "BLOCKED: operation is outside the configured allowlist; no state-changing recovery is authorized.",
+      "Hold the incompatible batch and request confirmation of the field mapping and quantity type from the source owner.",
+      "Keep the schema conversion blocked until the operation is explicitly allowlisted and human-approved.",
+      "If authorization is later granted, test conversion on a staging copy and rerun schema checks before considering publication."
+    ],
+    "risks": [
+      "A guessed mapping or cast can corrupt dates and quantities.",
+      "Schema recovery is not authorized by the current shared configuration."
+    ],
+    "confidence": "MEDIUM",
+    "hypothesis_label": "Rule-based fallback hypothesis; verify against deterministic evidence."
+  },
+  {
+    "incident_id": "INC-05",
+    "summary": "Late-arriving data detected: 20 of 20 arriving records have event dates before the last successful watermark.",
+    "evidence_refs": [
+      "data/raw/data_quality_results.csv#rule_name=watermark_no_late_arrivals",
+      "data/raw/pipeline_logs.csv#error_code=LATE_ARRIVAL_20",
+      "data/raw/pipeline_runs.csv#run_id=RUN-INC-05",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-05-T01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-05-T02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-05-T03",
+      "data/scenarios/INC-05_Late_Arrivals/late_arrivals.csv",
+      "data/scenarios/INC-05_Late_Arrivals/watermark.json"
+    ],
+    "likely_cause": "Events preceding the successful watermark that arrived after the cutoff suggest delayed upstream delivery and a risk of exclusion from incremental processing.",
+    "recommended_actions": [
+      "Verify the event dates, arrival timestamps, watermark and candidate order IDs.",
+      "After human approval, backfill only missing candidate keys into isolated staging without advancing the watermark.",
+      "Verify the late-record results and duplicate checks; retain the original watermark."
+    ],
+    "risks": [
+      "An unscoped backfill could duplicate historical records or change aggregates.",
+      "The detector does not prove that every late record is absent from the target."
+    ],
+    "confidence": "MEDIUM",
+    "hypothesis_label": "Rule-based fallback hypothesis; verify against deterministic evidence."
+  },
+  {
+    "incident_id": "INC-06",
+    "summary": "Data-quality threshold breach: 30 unique rows are invalid; 470 rows pass the four configured checks.",
+    "evidence_refs": [
+      "data/raw/data_quality_results.csv#rule_name=customer_foreign_key_present",
+      "data/raw/data_quality_results.csv#rule_name=product_foreign_key_present",
+      "data/raw/data_quality_results.csv#rule_name=quantity_non_negative",
+      "data/raw/data_quality_results.csv#rule_name=valid_order_date",
+      "data/raw/pipeline_logs.csv#error_code=QUALITY_THRESHOLD_BREACH",
+      "data/raw/pipeline_runs.csv#run_id=RUN-INC-06",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T03",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T04",
+      "data/scenarios/INC-06_Quality_Breach/orders_with_quality_breach.csv",
+      "data/scenarios/INC-06_Quality_Breach/quality_thresholds.json"
+    ],
+    "likely_cause": "The failed date, key-presence and quantity checks suggest insufficient upstream validation or malformed source records; the source system cause requires investigation.",
+    "recommended_actions": [
+      "Confirm the affected IDs and recorded defect reasons.",
+      "After human approval, quarantine invalid rows in separate staging while preserving valid rows and raw input.",
+      "Rerun quality checks and withhold publication until quality and completeness are reviewed."
+    ],
+    "risks": [
+      "Overbroad isolation could exclude valid records.",
+      "Key presence is tested; no master data is supplied to prove foreign-key existence."
+    ],
+    "confidence": "MEDIUM",
+    "hypothesis_label": "Rule-based fallback hypothesis; verify against deterministic evidence."
+  }
+]

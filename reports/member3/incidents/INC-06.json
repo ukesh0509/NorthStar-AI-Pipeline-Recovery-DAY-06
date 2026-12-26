@@ -1,0 +1,30 @@
+{
+  "incident_id": "INC-06",
+  "summary": "Data-quality threshold breach: 30 unique rows are invalid; 470 rows pass the four configured checks.",
+  "evidence_refs": [
+    "data/raw/data_quality_results.csv#rule_name=customer_foreign_key_present",
+    "data/raw/data_quality_results.csv#rule_name=product_foreign_key_present",
+    "data/raw/data_quality_results.csv#rule_name=quantity_non_negative",
+    "data/raw/data_quality_results.csv#rule_name=valid_order_date",
+    "data/raw/pipeline_logs.csv#error_code=QUALITY_THRESHOLD_BREACH",
+    "data/raw/pipeline_runs.csv#run_id=RUN-INC-06",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T01",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T02",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T03",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T04",
+    "data/scenarios/INC-06_Quality_Breach/orders_with_quality_breach.csv",
+    "data/scenarios/INC-06_Quality_Breach/quality_thresholds.json"
+  ],
+  "likely_cause": "The failed date, key-presence and quantity checks suggest insufficient upstream validation or malformed source records; the source system cause requires investigation.",
+  "recommended_actions": [
+    "Confirm the affected IDs and recorded defect reasons.",
+    "After human approval, quarantine invalid rows in separate staging while preserving valid rows and raw input.",
+    "Rerun quality checks and withhold publication until quality and completeness are reviewed."
+  ],
+  "risks": [
+    "Overbroad isolation could exclude valid records.",
+    "Key presence is tested; no master data is supplied to prove foreign-key existence."
+  ],
+  "confidence": "MEDIUM",
+  "hypothesis_label": "Rule-based fallback hypothesis; verify against deterministic evidence."
+}

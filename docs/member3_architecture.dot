@@ -1,0 +1,16 @@
+digraph M3 {
+ graph [rankdir=TB,bgcolor="white",pad=0.3,nodesep=0.40,ranksep=0.45,label="Member 3: evidence-grounded AI diagnosis",labelloc=t,fontname="Helvetica",fontsize=18];
+ node [shape=box,style="rounded,filled",fillcolor="#E7F0F7",color="#698BA4",fontname="Helvetica",fontsize=12,margin="0.16,0.11"];
+ edge [fontname="Helvetica",fontsize=10,color="#58798D"];
+ input [label="Member 2 incident results\nMetrics, evidence, summary"];
+ validate [label="Check six IDs and evidence"];
+ model [label="Model configured and valid?",shape=diamond,fillcolor="#FFF1D6"];
+ f [label="Labelled rule-based fallback"];
+ a [label="Advisory model hypothesis"];
+ safe [label="Deterministic actions + allowlist\nNever executes recovery"];
+ schema [label="Validate exact JSON contract\nPreserve summary and references"];
+ report [label="Six reports + mode manifest",fillcolor="#E6F5E8"];
+ ui [label="Member 4 dashboard"];
+ qa [label="Member 5 testing + audit"];
+ input -> validate -> model;model -> a [label="Yes"];model -> f [label="No / failure"];a -> safe; f -> safe; safe -> schema -> report; report -> ui; report -> qa;
+}

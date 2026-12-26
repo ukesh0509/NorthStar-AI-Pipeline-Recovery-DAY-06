@@ -1,0 +1,28 @@
+{
+  "incident_id": "INC-01",
+  "summary": "Partial load detected: 320 of 500 source orders are present in the target; 180 are unconfirmed.",
+  "evidence_refs": [
+    "data/raw/data_quality_results.csv#rule_name=source_to_target_count_match",
+    "data/raw/pipeline_logs.csv#error_code=LOAD_PARTIAL_180",
+    "data/raw/pipeline_runs.csv#run_id=RUN-INC-01",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T01",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T02",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T03",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T04",
+    "data/scenarios/INC-01_Partial_Load/loaded_partial.csv",
+    "data/scenarios/INC-01_Partial_Load/not_yet_loaded.csv",
+    "data/scenarios/INC-01_Partial_Load/source_orders.csv"
+  ],
+  "likely_cause": "The failed load task and missing target keys suggest an interrupted or incomplete load; the logs do not establish the underlying infrastructure failure.",
+  "recommended_actions": [
+    "Confirm missing order keys and the original batch ID.",
+    "After human approval, replay only absent keys into a temporary target using order_id as the idempotent key.",
+    "Rerun source-to-target count and uniqueness checks; discard the temporary target if validation fails."
+  ],
+  "risks": [
+    "Blind replay can create duplicate orders.",
+    "The original target and raw source must remain unchanged."
+  ],
+  "confidence": "MEDIUM",
+  "hypothesis_label": "Rule-based fallback hypothesis; verify against deterministic evidence."
+}
