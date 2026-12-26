@@ -1,0 +1,92 @@
+[
+  {
+    "action_id": "PROP-INC-01",
+    "incident_id": "INC-01",
+    "purpose": "Replay only source orders not confirmed in the partial target into an isolated temporary target.",
+    "preconditions": [
+      "Confirm target order IDs against the partial-load fixture.",
+      "Confirm candidate order IDs are absent from the target.",
+      "Use the same run/batch identifier and enforce order_id idempotency."
+    ],
+    "expected_result": "The temporary target should contain 500 distinct source orders, including the 180 currently unconfirmed orders exactly once.",
+    "risk": "A replay without a key-based existence check could create duplicate orders.",
+    "rollback_or_containment": "Discard the temporary target and preserve the original target and source batch.",
+    "requires_human_approval": true,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "PROP-INC-02",
+    "incident_id": "INC-02",
+    "purpose": "Build a deduplicated staging copy using order_id as the business key.",
+    "preconditions": [
+      "Confirm the batch ID and retry metadata.",
+      "Confirm which row is canonical when duplicate rows differ.",
+      "Write the result to a new staging location; never overwrite raw input."
+    ],
+    "expected_result": "The staged output should contain 500 unique order IDs from 1000 input rows, with no excess duplicate rows.",
+    "risk": "Incorrect canonical-row selection could discard a legitimate update.",
+    "rollback_or_containment": "Keep the original retried batch unchanged and discard the staged output if validation fails.",
+    "requires_human_approval": true,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "PROP-INC-03",
+    "incident_id": "INC-03",
+    "purpose": "Prepare a reconciliation worklist for missing, duplicate and amount-mismatched successful payments.",
+    "preconditions": [
+      "Confirm payment-provider references for all affected order IDs.",
+      "Check duplicate payment IDs and settlement status with the source owner.",
+      "Do not create, delete or alter financial transactions during reconciliation review."
+    ],
+    "expected_result": "A reviewed worklist should identify 30 missing successful references, 10 excess successful-payment rows, and 5 amount mismatches. Financial source rows remain unchanged.",
+    "risk": "Incorrect financial adjustments can misstate collected revenue.",
+    "rollback_or_containment": "Keep ledger inputs unchanged and leave disputed items in a reconciliation queue.",
+    "requires_human_approval": true,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "PROP-INC-04",
+    "incident_id": "INC-04",
+    "purpose": "Test an explicitly approved compatibility mapping and type conversion on a staging copy.",
+    "preconditions": [
+      "Approve the mapping from order_timestamp to order_date with the source owner.",
+      "Validate that order_timestamp values can be converted without loss.",
+      "Validate the quantity string-to-integer conversion and reject malformed values."
+    ],
+    "expected_result": "The staged dataset conforms to the stored schema contract or reports row-level conversion rejects.",
+    "risk": "An incorrect rename or cast can silently corrupt dates or quantities.",
+    "rollback_or_containment": "Discard the compatibility staging copy and retain the source schema and raw file.",
+    "requires_human_approval": true,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "PROP-INC-05",
+    "incident_id": "INC-05",
+    "purpose": "Backfill only records with event time before the successful watermark and arrival time after the cutoff.",
+    "preconditions": [
+      "Confirm the measured late-arriving order IDs and their arrival timestamps.",
+      "Check that candidate order IDs are not already present in the target.",
+      "Replay into an isolated staging target without advancing the watermark."
+    ],
+    "expected_result": "The temporary backfill should contain 20 late-arriving records without reloading history or advancing the watermark.",
+    "risk": "An uncontrolled backfill may duplicate historical orders or alter aggregates.",
+    "rollback_or_containment": "Remove only the temporary backfill output; keep the last successful watermark unchanged.",
+    "requires_human_approval": true,
+    "action_status": "PROPOSED"
+  },
+  {
+    "action_id": "PROP-INC-06",
+    "incident_id": "INC-06",
+    "purpose": "Separate invalid records from trusted staging data while preserving row-level defect reasons.",
+    "preconditions": [
+      "Confirm the measured invalid order IDs and defect categories.",
+      "Confirm quarantine destination and retention rules.",
+      "Verify valid rows remain unchanged and raw source data is read-only."
+    ],
+    "expected_result": "The clean staging copy should contain 470 valid rows and isolate 30 invalid rows with defect reasons.",
+    "risk": "Incorrect quarantine rules could exclude valid business records.",
+    "rollback_or_containment": "Restore the prior staging snapshot and re-run validation; never rewrite raw inputs.",
+    "requires_human_approval": true,
+    "action_status": "PROPOSED"
+  }
+]

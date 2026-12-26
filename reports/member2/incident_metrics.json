@@ -1,0 +1,485 @@
+{
+  "INC-01": {
+    "metrics": {
+      "source_rows": 500,
+      "loaded_rows": 320,
+      "unique_loaded_order_ids": 320,
+      "missing_order_count": 180,
+      "fixture_unloaded_rows": 180,
+      "fixture_matches_detected_missing_set": true
+    },
+    "business_impact": {
+      "missing_order_count": 180,
+      "affected_product_count": 68,
+      "affected_product_ids_sample": [
+        "PROD001",
+        "PROD002",
+        "PROD003",
+        "PROD004",
+        "PROD005",
+        "PROD006",
+        "PROD007",
+        "PROD008",
+        "PROD010",
+        "PROD011",
+        "PROD013",
+        "PROD014",
+        "PROD016",
+        "PROD017",
+        "PROD018",
+        "PROD019",
+        "PROD020",
+        "PROD021",
+        "PROD022",
+        "PROD023"
+      ],
+      "net_order_value_at_risk": "68222.09",
+      "dashboard_metrics_at_risk": [
+        "order count",
+        "gross/net sales",
+        "product sales",
+        "daily revenue"
+      ]
+    },
+    "severity_basis": {
+      "affected_count": 180,
+      "scope_count": 500,
+      "affected_rate_percent": 36.0,
+      "severity_reason": "The core load stage is FAILED and 180 of 500 source orders are not confirmed in the target.",
+      "policy": {
+        "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+        "high": "At least 2% of the incident scope is affected.",
+        "medium": "A non-zero issue affects less than 2% of the scope.",
+        "low": "No issue is detected."
+      }
+    }
+  },
+  "INC-02": {
+    "metrics": {
+      "input_rows": 1000,
+      "unique_order_ids": 500,
+      "duplicate_order_count": 500,
+      "duplicate_key_count": 500,
+      "duplicate_rate_percent": 50.0,
+      "batch_id": "BATCH-20261226-02",
+      "attempts": 2,
+      "business_key": [
+        "order_id"
+      ],
+      "duplicate_order_id_sample": [
+        "ORD0001",
+        "ORD0002",
+        "ORD0003",
+        "ORD0004",
+        "ORD0005",
+        "ORD0006",
+        "ORD0007",
+        "ORD0008",
+        "ORD0009",
+        "ORD0010",
+        "ORD0011",
+        "ORD0012",
+        "ORD0013",
+        "ORD0014",
+        "ORD0015",
+        "ORD0016",
+        "ORD0017",
+        "ORD0018",
+        "ORD0019",
+        "ORD0020"
+      ]
+    },
+    "business_impact": {
+      "duplicate_order_count": 500,
+      "affected_product_count": 79,
+      "affected_product_ids_sample": [
+        "PROD001",
+        "PROD002",
+        "PROD003",
+        "PROD004",
+        "PROD005",
+        "PROD006",
+        "PROD007",
+        "PROD008",
+        "PROD009",
+        "PROD010",
+        "PROD011",
+        "PROD013",
+        "PROD014",
+        "PROD015",
+        "PROD016",
+        "PROD017",
+        "PROD018",
+        "PROD019",
+        "PROD020",
+        "PROD021"
+      ],
+      "duplicate_net_order_value_exposure": "185171.38",
+      "dashboard_metrics_at_risk": [
+        "order count",
+        "gross/net sales",
+        "product sales",
+        "average order value"
+      ]
+    },
+    "severity_basis": {
+      "affected_count": 500,
+      "scope_count": 1000,
+      "affected_rate_percent": 50.0,
+      "severity_reason": "50.0% of rows are excess duplicates, above the documented 10% critical threshold.",
+      "policy": {
+        "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+        "high": "At least 2% of the incident scope is affected.",
+        "medium": "A non-zero issue affects less than 2% of the scope.",
+        "low": "No issue is detected."
+      }
+    }
+  },
+  "INC-03": {
+    "metrics": {
+      "paid_orders": 500,
+      "payment_rows_total": 510,
+      "successful_payment_rows": 480,
+      "successful_unique_order_refs": 470,
+      "missing_successful_payment_refs": 30,
+      "missing_order_id_sample": [
+        "ORD0471",
+        "ORD0472",
+        "ORD0473",
+        "ORD0474",
+        "ORD0475",
+        "ORD0476",
+        "ORD0477",
+        "ORD0478",
+        "ORD0479",
+        "ORD0480",
+        "ORD0481",
+        "ORD0482",
+        "ORD0483",
+        "ORD0484",
+        "ORD0485",
+        "ORD0486",
+        "ORD0487",
+        "ORD0488",
+        "ORD0489",
+        "ORD0490"
+      ],
+      "duplicate_successful_payment_rows": 10,
+      "duplicate_payment_order_refs": [
+        "ORD0001",
+        "ORD0002",
+        "ORD0003",
+        "ORD0004",
+        "ORD0005",
+        "ORD0006",
+        "ORD0007",
+        "ORD0008",
+        "ORD0009",
+        "ORD0010"
+      ],
+      "mismatched_amount_refs": 5,
+      "mismatched_order_ids": [
+        "ORD0461",
+        "ORD0462",
+        "ORD0463",
+        "ORD0464",
+        "ORD0465"
+      ],
+      "matched_order_amount_difference": "12.50",
+      "expected_paid_amount_total": "185171.38",
+      "successful_payment_amount_total_including_duplicates": "177117.55",
+      "payment_amount_difference_successful_minus_expected": "-8053.83",
+      "orphan_successful_payment_refs": []
+    },
+    "business_impact": {
+      "missing_payment_order_count": 30,
+      "duplicate_successful_payment_rows": 10,
+      "mismatched_payment_order_count": 5,
+      "payment_amount_difference": "-8053.83",
+      "affected_product_count": 35,
+      "affected_product_ids_sample": [
+        "PROD003",
+        "PROD008",
+        "PROD010",
+        "PROD011",
+        "PROD014",
+        "PROD016",
+        "PROD017",
+        "PROD019",
+        "PROD022",
+        "PROD023",
+        "PROD025",
+        "PROD026",
+        "PROD029",
+        "PROD032",
+        "PROD033",
+        "PROD035",
+        "PROD038",
+        "PROD039",
+        "PROD040",
+        "PROD041"
+      ],
+      "dashboard_metrics_at_risk": [
+        "paid order count",
+        "collected revenue",
+        "payment success rate",
+        "revenue reconciliation"
+      ]
+    },
+    "severity_basis": {
+      "affected_count": 45,
+      "scope_count": 500,
+      "affected_rate_percent": 9.0,
+      "severity_reason": "9.0% of the incident scope is affected (High threshold: 2% or more).",
+      "policy": {
+        "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+        "high": "At least 2% of the incident scope is affected.",
+        "medium": "A non-zero issue affects less than 2% of the scope.",
+        "low": "No issue is detected."
+      }
+    }
+  },
+  "INC-04": {
+    "metrics": {
+      "expected_columns_count": 8,
+      "actual_columns_count": 8,
+      "missing_expected_fields": [
+        "order_date"
+      ],
+      "added_source_fields": [
+        "order_timestamp"
+      ],
+      "type_changed_fields": {
+        "quantity": {
+          "expected": "integer",
+          "actual": "string"
+        }
+      },
+      "possible_rename_detected": true,
+      "schema_affected_rows": 500,
+      "schema_issue_count": 3,
+      "member1_schema_check": {
+        "compatible": false,
+        "invalid_values": {},
+        "duplicate_key_rows": 0
+      }
+    },
+    "business_impact": {
+      "rejected_order_count": 500,
+      "affected_product_count": 79,
+      "affected_product_ids_sample": [
+        "PROD001",
+        "PROD002",
+        "PROD003",
+        "PROD004",
+        "PROD005",
+        "PROD006",
+        "PROD007",
+        "PROD008",
+        "PROD009",
+        "PROD010",
+        "PROD011",
+        "PROD013",
+        "PROD014",
+        "PROD015",
+        "PROD016",
+        "PROD017",
+        "PROD018",
+        "PROD019",
+        "PROD020",
+        "PROD021"
+      ],
+      "dashboard_metrics_at_risk": [
+        "order count",
+        "order date trends",
+        "daily revenue",
+        "quantity-based metrics"
+      ]
+    },
+    "severity_basis": {
+      "affected_count": 500,
+      "scope_count": 500,
+      "affected_rate_percent": 100.0,
+      "severity_reason": "The schema-validation stage failed, blocking all 500 records from downstream transformation and loading.",
+      "policy": {
+        "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+        "high": "At least 2% of the incident scope is affected.",
+        "medium": "A non-zero issue affects less than 2% of the scope.",
+        "low": "No issue is detected."
+      }
+    }
+  },
+  "INC-05": {
+    "metrics": {
+      "input_arrival_records": 20,
+      "late_arrival_records": 20,
+      "event_dates_before_watermark": 20,
+      "arrival_after_cutoff": 20,
+      "arrival_after_watermark": 20,
+      "last_successful_watermark": "2026-12-25T23:59:59Z",
+      "arrival_cutoff": "2026-12-26T00:00:00Z",
+      "late_order_id_sample": [
+        "LATE0001",
+        "LATE0002",
+        "LATE0003",
+        "LATE0004",
+        "LATE0005",
+        "LATE0006",
+        "LATE0007",
+        "LATE0008",
+        "LATE0009",
+        "LATE0010",
+        "LATE0011",
+        "LATE0012",
+        "LATE0013",
+        "LATE0014",
+        "LATE0015",
+        "LATE0016",
+        "LATE0017",
+        "LATE0018",
+        "LATE0019",
+        "LATE0020"
+      ],
+      "late_arrival_rate_percent": 100.0
+    },
+    "business_impact": {
+      "delayed_record_count": 20,
+      "affected_product_count": 18,
+      "affected_product_ids_sample": [
+        "PROD003",
+        "PROD004",
+        "PROD007",
+        "PROD013",
+        "PROD024",
+        "PROD025",
+        "PROD028",
+        "PROD034",
+        "PROD039",
+        "PROD044",
+        "PROD054",
+        "PROD058",
+        "PROD060",
+        "PROD066",
+        "PROD067",
+        "PROD071",
+        "PROD078",
+        "PROD079"
+      ],
+      "late_order_net_value": "5961.97",
+      "dashboard_metrics_at_risk": [
+        "historical order count",
+        "daily revenue by event date",
+        "product sales by day",
+        "historical trend metrics"
+      ]
+    },
+    "severity_basis": {
+      "affected_count": 20,
+      "scope_count": 20,
+      "affected_rate_percent": 100.0,
+      "severity_reason": "100.0% of the incremental arrival batch is late relative to the watermark (Critical threshold: 50%).",
+      "policy": {
+        "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+        "high": "At least 2% of the incident scope is affected.",
+        "medium": "A non-zero issue affects less than 2% of the scope.",
+        "low": "No issue is detected."
+      }
+    }
+  },
+  "INC-06": {
+    "metrics": {
+      "input_rows": 500,
+      "invalid_rows_total": 30,
+      "valid_rows": 470,
+      "invalid_order_dates": 10,
+      "missing_customer_keys": 8,
+      "missing_product_keys": 7,
+      "negative_quantities": 5,
+      "threshold_breaches": {
+        "invalid_order_dates": {
+          "actual": 10,
+          "allowed": 0
+        },
+        "missing_customer_keys": {
+          "actual": 8,
+          "allowed": 0
+        },
+        "missing_product_keys": {
+          "actual": 7,
+          "allowed": 0
+        },
+        "negative_quantities": {
+          "actual": 5,
+          "allowed": 0
+        }
+      },
+      "invalid_order_id_sample": [
+        "BAD0001",
+        "BAD0002",
+        "BAD0003",
+        "BAD0004",
+        "BAD0005",
+        "BAD0006",
+        "BAD0007",
+        "BAD0008",
+        "BAD0009",
+        "BAD0010",
+        "BAD0011",
+        "BAD0012",
+        "BAD0013",
+        "BAD0014",
+        "BAD0015",
+        "BAD0016",
+        "BAD0017",
+        "BAD0018",
+        "BAD0019",
+        "BAD0020"
+      ]
+    },
+    "business_impact": {
+      "invalid_order_count": 30,
+      "affected_product_count": 20,
+      "affected_product_ids_sample": [
+        "PROD001",
+        "PROD003",
+        "PROD004",
+        "PROD008",
+        "PROD017",
+        "PROD018",
+        "PROD019",
+        "PROD025",
+        "PROD030",
+        "PROD041",
+        "PROD042",
+        "PROD047",
+        "PROD049",
+        "PROD053",
+        "PROD058",
+        "PROD059",
+        "PROD066",
+        "PROD067",
+        "PROD069",
+        "PROD080"
+      ],
+      "invalid_rows_net_value_reference": "6813.47",
+      "dashboard_metrics_at_risk": [
+        "valid order count",
+        "daily revenue",
+        "product sales",
+        "quantity and inventory analytics"
+      ]
+    },
+    "severity_basis": {
+      "affected_count": 30,
+      "scope_count": 500,
+      "affected_rate_percent": 6.0,
+      "severity_reason": "6.0% of the incident scope is affected (High threshold: 2% or more).",
+      "policy": {
+        "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+        "high": "At least 2% of the incident scope is affected.",
+        "medium": "A non-zero issue affects less than 2% of the scope.",
+        "low": "No issue is detected."
+      }
+    }
+  }
+}

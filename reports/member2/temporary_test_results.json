@@ -1,0 +1,43 @@
+{
+  "executed_at": "2026-12-26T08:04:31+00:00",
+  "approved_for_temporary_tests_by": "Siddiq - temporary tests only",
+  "scope": "disposable_local_sqlite_temporary_tests_only",
+  "temporary_staging_deleted": true,
+  "live_proposals_modified": false,
+  "live_audit_modified": false,
+  "shared_input_files_verified_before": 33,
+  "shared_input_files_verified_after": 33,
+  "raw_and_shared_inputs_unchanged": true,
+  "inc01_partial_load_replay": {
+    "action_type": "replay_batch_to_temporary_target",
+    "source_rows": 500,
+    "initial_loaded_rows": 320,
+    "rollback_triggered": true,
+    "rows_after_rollback": 320,
+    "recovered_inserted_rows": 180,
+    "after_recovery_rows": 500,
+    "idempotent_replay_inserted_rows": 0
+  },
+  "inc02_duplicate_batch": {
+    "action_type": "deduplicate_staging_by_order_id",
+    "batch_id": "BATCH-20261226-02",
+    "input_rows": 1000,
+    "unique_rows": 500,
+    "duplicate_input_rows": 500,
+    "after_first_load_rows": 500,
+    "idempotent_replay_inserted_rows": 0
+  },
+  "inc05_late_arrivals_backfill": {
+    "action_type": "backfill_late_records_to_staging",
+    "watermark": "2026-12-25T23:59:59+00:00",
+    "candidate_rows": 20,
+    "first_backfill_inserted_rows": 20,
+    "idempotent_replay_inserted_rows": 0,
+    "published": false,
+    "watermark_advanced": false
+  },
+  "inc04_schema_mapping_allowlist_guard": {
+    "blocked_even_when_approved": true,
+    "reason": "Recovery blocked: operation 'apply_approved_schema_mapping_in_staging' for INC-04 is not authorized by allowed_recovery_operations in config/pipeline_config.json."
+  }
+}

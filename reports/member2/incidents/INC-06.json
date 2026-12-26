@@ -1,0 +1,204 @@
+{
+  "incident_id": "INC-06",
+  "run_id": "RUN-INC-06",
+  "rule_id": "RULE-INC06-DATA-QUALITY-THRESHOLD",
+  "severity": "HIGH",
+  "status": "DETECTED",
+  "summary": "Data-quality threshold breach: 30 unique rows are invalid; 470 rows pass the four configured checks.",
+  "severity_basis": {
+    "affected_count": 30,
+    "scope_count": 500,
+    "affected_rate_percent": 6.0,
+    "severity_reason": "6.0% of the incident scope is affected (High threshold: 2% or more).",
+    "policy": {
+      "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+      "high": "At least 2% of the incident scope is affected.",
+      "medium": "A non-zero issue affects less than 2% of the scope.",
+      "low": "No issue is detected."
+    }
+  },
+  "metrics": {
+    "input_rows": 500,
+    "invalid_rows_total": 30,
+    "valid_rows": 470,
+    "invalid_order_dates": 10,
+    "missing_customer_keys": 8,
+    "missing_product_keys": 7,
+    "negative_quantities": 5,
+    "threshold_breaches": {
+      "invalid_order_dates": {
+        "actual": 10,
+        "allowed": 0
+      },
+      "missing_customer_keys": {
+        "actual": 8,
+        "allowed": 0
+      },
+      "missing_product_keys": {
+        "actual": 7,
+        "allowed": 0
+      },
+      "negative_quantities": {
+        "actual": 5,
+        "allowed": 0
+      }
+    },
+    "invalid_order_id_sample": [
+      "BAD0001",
+      "BAD0002",
+      "BAD0003",
+      "BAD0004",
+      "BAD0005",
+      "BAD0006",
+      "BAD0007",
+      "BAD0008",
+      "BAD0009",
+      "BAD0010",
+      "BAD0011",
+      "BAD0012",
+      "BAD0013",
+      "BAD0014",
+      "BAD0015",
+      "BAD0016",
+      "BAD0017",
+      "BAD0018",
+      "BAD0019",
+      "BAD0020"
+    ]
+  },
+  "business_impact": {
+    "invalid_order_count": 30,
+    "affected_product_count": 20,
+    "affected_product_ids_sample": [
+      "PROD001",
+      "PROD003",
+      "PROD004",
+      "PROD008",
+      "PROD017",
+      "PROD018",
+      "PROD019",
+      "PROD025",
+      "PROD030",
+      "PROD041",
+      "PROD042",
+      "PROD047",
+      "PROD049",
+      "PROD053",
+      "PROD058",
+      "PROD059",
+      "PROD066",
+      "PROD067",
+      "PROD069",
+      "PROD080"
+    ],
+    "invalid_rows_net_value_reference": "6813.47",
+    "dashboard_metrics_at_risk": [
+      "valid order count",
+      "daily revenue",
+      "product sales",
+      "quantity and inventory analytics"
+    ]
+  },
+  "run_context": {
+    "run_id": "RUN-INC-06",
+    "pipeline_name": "orders_quality",
+    "pipeline_status": "WARNING",
+    "duration_seconds": 1020,
+    "source_count": 500,
+    "processed_count": 500,
+    "rejected_count": 30,
+    "loaded_count": 470,
+    "failure_stage": null,
+    "failed_task_count": 0,
+    "warning_task_count": 1,
+    "skipped_task_count": 0,
+    "tasks": [
+      {
+        "task_id": "RUN-INC-06-T01",
+        "task_name": "extract",
+        "task_status": "SUCCESS",
+        "duration_seconds": 35,
+        "rows_read": 500,
+        "rows_written": 500
+      },
+      {
+        "task_id": "RUN-INC-06-T02",
+        "task_name": "transform",
+        "task_status": "SUCCESS",
+        "duration_seconds": 47,
+        "rows_read": 500,
+        "rows_written": 500
+      },
+      {
+        "task_id": "RUN-INC-06-T03",
+        "task_name": "quality_check",
+        "task_status": "WARNING",
+        "duration_seconds": 13,
+        "rows_read": 500,
+        "rows_written": 470
+      },
+      {
+        "task_id": "RUN-INC-06-T04",
+        "task_name": "load_valid_rows",
+        "task_status": "SUCCESS",
+        "duration_seconds": 42,
+        "rows_read": 470,
+        "rows_written": 470
+      }
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-12-26T06:13:40Z",
+        "stage": "quality_check",
+        "severity": "WARNING",
+        "error_code": "QUALITY_THRESHOLD_BREACH",
+        "message": "Quality thresholds exceeded for invalid dates, missing foreign keys and negative quantities; valid rows isolated from invalid rows."
+      }
+    ],
+    "failed_quality_checks": [
+      {
+        "rule_name": "valid_order_date",
+        "checked_count": 500,
+        "failed_count": 10,
+        "status": "FAIL"
+      },
+      {
+        "rule_name": "customer_foreign_key_present",
+        "checked_count": 500,
+        "failed_count": 8,
+        "status": "FAIL"
+      },
+      {
+        "rule_name": "product_foreign_key_present",
+        "checked_count": 500,
+        "failed_count": 7,
+        "status": "FAIL"
+      },
+      {
+        "rule_name": "quantity_non_negative",
+        "checked_count": 500,
+        "failed_count": 5,
+        "status": "FAIL"
+      }
+    ]
+  },
+  "evidence_refs": [
+    "data/raw/data_quality_results.csv#rule_name=customer_foreign_key_present",
+    "data/raw/data_quality_results.csv#rule_name=product_foreign_key_present",
+    "data/raw/data_quality_results.csv#rule_name=quantity_non_negative",
+    "data/raw/data_quality_results.csv#rule_name=valid_order_date",
+    "data/raw/pipeline_logs.csv#error_code=QUALITY_THRESHOLD_BREACH",
+    "data/raw/pipeline_runs.csv#run_id=RUN-INC-06",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T01",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T02",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T03",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T04",
+    "data/scenarios/INC-06_Quality_Breach/orders_with_quality_breach.csv",
+    "data/scenarios/INC-06_Quality_Breach/quality_thresholds.json"
+  ],
+  "notes": [
+    "The four defect groups are counted by distinct order_id; the dataset design makes them non-overlapping.",
+    "Missing customer/product keys means blank key values in this dataset. No customer or product master table is supplied to test referential existence.",
+    "The invalid_rows_net_value_reference is informational only; invalid rows should be quarantined, not included in trusted financial totals."
+  ]
+}

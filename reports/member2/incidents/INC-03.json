@@ -1,0 +1,197 @@
+{
+  "incident_id": "INC-03",
+  "run_id": "RUN-INC-03",
+  "rule_id": "RULE-INC03-PAYMENT-RECONCILIATION",
+  "severity": "HIGH",
+  "status": "DETECTED",
+  "summary": "Payment reconciliation failed: 30 paid orders lack a successful payment, 10 excess successful payment rows exist, and 5 order amounts differ.",
+  "severity_basis": {
+    "affected_count": 45,
+    "scope_count": 500,
+    "affected_rate_percent": 9.0,
+    "severity_reason": "9.0% of the incident scope is affected (High threshold: 2% or more).",
+    "policy": {
+      "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+      "high": "At least 2% of the incident scope is affected.",
+      "medium": "A non-zero issue affects less than 2% of the scope.",
+      "low": "No issue is detected."
+    }
+  },
+  "metrics": {
+    "paid_orders": 500,
+    "payment_rows_total": 510,
+    "successful_payment_rows": 480,
+    "successful_unique_order_refs": 470,
+    "missing_successful_payment_refs": 30,
+    "missing_order_id_sample": [
+      "ORD0471",
+      "ORD0472",
+      "ORD0473",
+      "ORD0474",
+      "ORD0475",
+      "ORD0476",
+      "ORD0477",
+      "ORD0478",
+      "ORD0479",
+      "ORD0480",
+      "ORD0481",
+      "ORD0482",
+      "ORD0483",
+      "ORD0484",
+      "ORD0485",
+      "ORD0486",
+      "ORD0487",
+      "ORD0488",
+      "ORD0489",
+      "ORD0490"
+    ],
+    "duplicate_successful_payment_rows": 10,
+    "duplicate_payment_order_refs": [
+      "ORD0001",
+      "ORD0002",
+      "ORD0003",
+      "ORD0004",
+      "ORD0005",
+      "ORD0006",
+      "ORD0007",
+      "ORD0008",
+      "ORD0009",
+      "ORD0010"
+    ],
+    "mismatched_amount_refs": 5,
+    "mismatched_order_ids": [
+      "ORD0461",
+      "ORD0462",
+      "ORD0463",
+      "ORD0464",
+      "ORD0465"
+    ],
+    "matched_order_amount_difference": "12.50",
+    "expected_paid_amount_total": "185171.38",
+    "successful_payment_amount_total_including_duplicates": "177117.55",
+    "payment_amount_difference_successful_minus_expected": "-8053.83",
+    "orphan_successful_payment_refs": []
+  },
+  "business_impact": {
+    "missing_payment_order_count": 30,
+    "duplicate_successful_payment_rows": 10,
+    "mismatched_payment_order_count": 5,
+    "payment_amount_difference": "-8053.83",
+    "affected_product_count": 35,
+    "affected_product_ids_sample": [
+      "PROD003",
+      "PROD008",
+      "PROD010",
+      "PROD011",
+      "PROD014",
+      "PROD016",
+      "PROD017",
+      "PROD019",
+      "PROD022",
+      "PROD023",
+      "PROD025",
+      "PROD026",
+      "PROD029",
+      "PROD032",
+      "PROD033",
+      "PROD035",
+      "PROD038",
+      "PROD039",
+      "PROD040",
+      "PROD041"
+    ],
+    "dashboard_metrics_at_risk": [
+      "paid order count",
+      "collected revenue",
+      "payment success rate",
+      "revenue reconciliation"
+    ]
+  },
+  "run_context": {
+    "run_id": "RUN-INC-03",
+    "pipeline_name": "payments_reconcile",
+    "pipeline_status": "WARNING",
+    "duration_seconds": 660,
+    "source_count": 500,
+    "processed_count": 500,
+    "rejected_count": 0,
+    "loaded_count": 500,
+    "failure_stage": null,
+    "failed_task_count": 0,
+    "warning_task_count": 1,
+    "skipped_task_count": 0,
+    "tasks": [
+      {
+        "task_id": "RUN-INC-03-T01",
+        "task_name": "extract_orders",
+        "task_status": "SUCCESS",
+        "duration_seconds": 40,
+        "rows_read": 500,
+        "rows_written": 500
+      },
+      {
+        "task_id": "RUN-INC-03-T02",
+        "task_name": "extract_payments",
+        "task_status": "SUCCESS",
+        "duration_seconds": 36,
+        "rows_read": 510,
+        "rows_written": 510
+      },
+      {
+        "task_id": "RUN-INC-03-T03",
+        "task_name": "reconcile",
+        "task_status": "WARNING",
+        "duration_seconds": 24,
+        "rows_read": 500,
+        "rows_written": 470
+      }
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-12-26T05:39:45Z",
+        "stage": "reconcile",
+        "severity": "ERROR",
+        "error_code": "PAYMENT_RECON_MISMATCH",
+        "message": "500 paid orders compared with successful payment references; missing, duplicate and amount-mismatch candidates found."
+      }
+    ],
+    "failed_quality_checks": [
+      {
+        "rule_name": "successful_payment_reference_coverage",
+        "checked_count": 500,
+        "failed_count": 30,
+        "status": "FAIL"
+      },
+      {
+        "rule_name": "duplicate_successful_payment_reference",
+        "checked_count": 480,
+        "failed_count": 10,
+        "status": "FAIL"
+      },
+      {
+        "rule_name": "payment_amount_match",
+        "checked_count": 470,
+        "failed_count": 5,
+        "status": "FAIL"
+      }
+    ]
+  },
+  "evidence_refs": [
+    "data/raw/data_quality_results.csv#rule_name=duplicate_successful_payment_reference",
+    "data/raw/data_quality_results.csv#rule_name=payment_amount_match",
+    "data/raw/data_quality_results.csv#rule_name=successful_payment_reference_coverage",
+    "data/raw/pipeline_logs.csv#error_code=PAYMENT_RECON_MISMATCH",
+    "data/raw/pipeline_runs.csv#run_id=RUN-INC-03",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-03-T01",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-03-T02",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-03-T03",
+    "data/scenarios/INC-03_Payment_Mismatch/orders_batch.csv",
+    "data/scenarios/INC-03_Payment_Mismatch/payments_batch.csv"
+  ],
+  "notes": [
+    "All 500 orders in this incident fixture are treated as expected paid orders, as specified by the incident scenario.",
+    "Only SUCCESS payments satisfy an order's payment reference; PENDING payments do not.",
+    "For an order with multiple successful payment rows, the first row is used for amount matching and excess rows are counted separately.",
+    "payment_amount_difference_successful_minus_expected includes all successful payment rows, including duplicates; matched_order_amount_difference isolates the five first-row amount mismatches."
+  ]
+}

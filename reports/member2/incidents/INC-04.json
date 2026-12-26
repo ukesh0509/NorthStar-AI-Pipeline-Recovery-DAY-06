@@ -1,0 +1,157 @@
+{
+  "incident_id": "INC-04",
+  "run_id": "RUN-INC-04",
+  "rule_id": "RULE-INC04-SCHEMA-CONTRACT-DRIFT",
+  "severity": "CRITICAL",
+  "status": "DETECTED",
+  "summary": "Schema contract mismatch: 1 expected field(s) are missing, 1 source field(s) are added, and 1 field type(s) changed.",
+  "severity_basis": {
+    "affected_count": 500,
+    "scope_count": 500,
+    "affected_rate_percent": 100.0,
+    "severity_reason": "The schema-validation stage failed, blocking all 500 records from downstream transformation and loading.",
+    "policy": {
+      "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+      "high": "At least 2% of the incident scope is affected.",
+      "medium": "A non-zero issue affects less than 2% of the scope.",
+      "low": "No issue is detected."
+    }
+  },
+  "metrics": {
+    "expected_columns_count": 8,
+    "actual_columns_count": 8,
+    "missing_expected_fields": [
+      "order_date"
+    ],
+    "added_source_fields": [
+      "order_timestamp"
+    ],
+    "type_changed_fields": {
+      "quantity": {
+        "expected": "integer",
+        "actual": "string"
+      }
+    },
+    "possible_rename_detected": true,
+    "schema_affected_rows": 500,
+    "schema_issue_count": 3,
+    "member1_schema_check": {
+      "compatible": false,
+      "invalid_values": {},
+      "duplicate_key_rows": 0
+    }
+  },
+  "business_impact": {
+    "rejected_order_count": 500,
+    "affected_product_count": 79,
+    "affected_product_ids_sample": [
+      "PROD001",
+      "PROD002",
+      "PROD003",
+      "PROD004",
+      "PROD005",
+      "PROD006",
+      "PROD007",
+      "PROD008",
+      "PROD009",
+      "PROD010",
+      "PROD011",
+      "PROD013",
+      "PROD014",
+      "PROD015",
+      "PROD016",
+      "PROD017",
+      "PROD018",
+      "PROD019",
+      "PROD020",
+      "PROD021"
+    ],
+    "dashboard_metrics_at_risk": [
+      "order count",
+      "order date trends",
+      "daily revenue",
+      "quantity-based metrics"
+    ]
+  },
+  "run_context": {
+    "run_id": "RUN-INC-04",
+    "pipeline_name": "orders_ingestion",
+    "pipeline_status": "FAILED",
+    "duration_seconds": 780,
+    "source_count": 500,
+    "processed_count": 0,
+    "rejected_count": 500,
+    "loaded_count": 0,
+    "failure_stage": "schema_validate",
+    "failed_task_count": 1,
+    "warning_task_count": 0,
+    "skipped_task_count": 2,
+    "tasks": [
+      {
+        "task_id": "RUN-INC-04-T01",
+        "task_name": "extract",
+        "task_status": "SUCCESS",
+        "duration_seconds": 28,
+        "rows_read": 500,
+        "rows_written": 500
+      },
+      {
+        "task_id": "RUN-INC-04-T02",
+        "task_name": "schema_validate",
+        "task_status": "FAILED",
+        "duration_seconds": 8,
+        "rows_read": 500,
+        "rows_written": 0
+      },
+      {
+        "task_id": "RUN-INC-04-T03",
+        "task_name": "transform",
+        "task_status": "SKIPPED",
+        "duration_seconds": 0,
+        "rows_read": 0,
+        "rows_written": 0
+      },
+      {
+        "task_id": "RUN-INC-04-T04",
+        "task_name": "load",
+        "task_status": "SKIPPED",
+        "duration_seconds": 0,
+        "rows_read": 0,
+        "rows_written": 0
+      }
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-12-26T05:51:03Z",
+        "stage": "schema_validate",
+        "severity": "ERROR",
+        "error_code": "SCHEMA_DRIFT_02",
+        "message": "Expected order_date field is absent; source field order_timestamp detected. quantity arrived as string instead of integer."
+      }
+    ],
+    "failed_quality_checks": [
+      {
+        "rule_name": "schema_contract_match",
+        "checked_count": 8,
+        "failed_count": 2,
+        "status": "FAIL"
+      }
+    ]
+  },
+  "evidence_refs": [
+    "config/schema_contract.json#tables.orders_batch.csv",
+    "data/raw/data_quality_results.csv#rule_name=schema_contract_match",
+    "data/raw/pipeline_logs.csv#error_code=SCHEMA_DRIFT_02",
+    "data/raw/pipeline_runs.csv#run_id=RUN-INC-04",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T01",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T02",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T03",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T04",
+    "data/scenarios/INC-04_Schema_Drift/source_schema.json",
+    "data/scenarios/INC-04_Schema_Drift/source_schema_drift.csv"
+  ],
+  "notes": [
+    "A field rename is reported as a missing expected field plus an added source field; the detector does not assume the mapping is safe.",
+    "A compatibility mapping or type conversion must be approved and validated before replay."
+  ]
+}

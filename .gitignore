@@ -223,3 +223,7 @@ __marimo__/
 .streamlit/secrets.toml
 /data/recovery/
 *.sqlite
+
+# Member 2 live review state and audit trail (keep out of Git)
+reports/member2/human_approval_audit.csv
+reports/member2/*.live.json

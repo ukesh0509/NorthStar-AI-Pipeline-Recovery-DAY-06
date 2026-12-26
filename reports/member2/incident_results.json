@@ -1,0 +1,1023 @@
+[
+  {
+    "incident_id": "INC-01",
+    "run_id": "RUN-INC-01",
+    "rule_id": "RULE-INC01-PARTIAL-LOAD",
+    "severity": "CRITICAL",
+    "status": "DETECTED",
+    "summary": "Partial load detected: 320 of 500 source orders are present in the target; 180 are unconfirmed.",
+    "severity_basis": {
+      "affected_count": 180,
+      "scope_count": 500,
+      "affected_rate_percent": 36.0,
+      "severity_reason": "The core load stage is FAILED and 180 of 500 source orders are not confirmed in the target.",
+      "policy": {
+        "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+        "high": "At least 2% of the incident scope is affected.",
+        "medium": "A non-zero issue affects less than 2% of the scope.",
+        "low": "No issue is detected."
+      }
+    },
+    "metrics": {
+      "source_rows": 500,
+      "loaded_rows": 320,
+      "unique_loaded_order_ids": 320,
+      "missing_order_count": 180,
+      "fixture_unloaded_rows": 180,
+      "fixture_matches_detected_missing_set": true
+    },
+    "business_impact": {
+      "missing_order_count": 180,
+      "affected_product_count": 68,
+      "affected_product_ids_sample": [
+        "PROD001",
+        "PROD002",
+        "PROD003",
+        "PROD004",
+        "PROD005",
+        "PROD006",
+        "PROD007",
+        "PROD008",
+        "PROD010",
+        "PROD011",
+        "PROD013",
+        "PROD014",
+        "PROD016",
+        "PROD017",
+        "PROD018",
+        "PROD019",
+        "PROD020",
+        "PROD021",
+        "PROD022",
+        "PROD023"
+      ],
+      "net_order_value_at_risk": "68222.09",
+      "dashboard_metrics_at_risk": [
+        "order count",
+        "gross/net sales",
+        "product sales",
+        "daily revenue"
+      ]
+    },
+    "run_context": {
+      "run_id": "RUN-INC-01",
+      "pipeline_name": "orders_daily",
+      "pipeline_status": "FAILED",
+      "duration_seconds": 420,
+      "source_count": 500,
+      "processed_count": 500,
+      "rejected_count": 0,
+      "loaded_count": 320,
+      "failure_stage": "load",
+      "failed_task_count": 1,
+      "warning_task_count": 0,
+      "skipped_task_count": 0,
+      "tasks": [
+        {
+          "task_id": "RUN-INC-01-T01",
+          "task_name": "extract",
+          "task_status": "SUCCESS",
+          "duration_seconds": 35,
+          "rows_read": 500,
+          "rows_written": 500
+        },
+        {
+          "task_id": "RUN-INC-01-T02",
+          "task_name": "transform",
+          "task_status": "SUCCESS",
+          "duration_seconds": 52,
+          "rows_read": 500,
+          "rows_written": 500
+        },
+        {
+          "task_id": "RUN-INC-01-T03",
+          "task_name": "validate",
+          "task_status": "SUCCESS",
+          "duration_seconds": 12,
+          "rows_read": 500,
+          "rows_written": 500
+        },
+        {
+          "task_id": "RUN-INC-01-T04",
+          "task_name": "load",
+          "task_status": "FAILED",
+          "duration_seconds": 68,
+          "rows_read": 500,
+          "rows_written": 320
+        }
+      ],
+      "logs": [
+        {
+          "timestamp": "2026-12-26T05:16:20Z",
+          "stage": "load",
+          "severity": "ERROR",
+          "error_code": "LOAD_PARTIAL_180",
+          "message": "Target load stopped after 320 of 500 source rows; 180 rows remain unconfirmed."
+        }
+      ],
+      "failed_quality_checks": [
+        {
+          "rule_name": "source_to_target_count_match",
+          "checked_count": 500,
+          "failed_count": 180,
+          "status": "FAIL"
+        }
+      ]
+    },
+    "evidence_refs": [
+      "data/raw/data_quality_results.csv#rule_name=source_to_target_count_match",
+      "data/raw/pipeline_logs.csv#error_code=LOAD_PARTIAL_180",
+      "data/raw/pipeline_runs.csv#run_id=RUN-INC-01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T03",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T04",
+      "data/scenarios/INC-01_Partial_Load/loaded_partial.csv",
+      "data/scenarios/INC-01_Partial_Load/not_yet_loaded.csv",
+      "data/scenarios/INC-01_Partial_Load/source_orders.csv"
+    ],
+    "notes": [
+      "The detector compares order_id keys in the source and loaded target; the raw input is not modified.",
+      "The not_yet_loaded.csv fixture is cross-checked but is not treated as the source of truth."
+    ]
+  },
+  {
+    "incident_id": "INC-02",
+    "run_id": "RUN-INC-02",
+    "rule_id": "RULE-INC02-DUPLICATE-ORDER-KEY",
+    "severity": "CRITICAL",
+    "status": "DETECTED",
+    "summary": "Duplicate batch detected: 1000 rows contain 500 unique order_id values and 500 excess duplicate rows.",
+    "severity_basis": {
+      "affected_count": 500,
+      "scope_count": 1000,
+      "affected_rate_percent": 50.0,
+      "severity_reason": "50.0% of rows are excess duplicates, above the documented 10% critical threshold.",
+      "policy": {
+        "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+        "high": "At least 2% of the incident scope is affected.",
+        "medium": "A non-zero issue affects less than 2% of the scope.",
+        "low": "No issue is detected."
+      }
+    },
+    "metrics": {
+      "input_rows": 1000,
+      "unique_order_ids": 500,
+      "duplicate_order_count": 500,
+      "duplicate_key_count": 500,
+      "duplicate_rate_percent": 50.0,
+      "batch_id": "BATCH-20261226-02",
+      "attempts": 2,
+      "business_key": [
+        "order_id"
+      ],
+      "duplicate_order_id_sample": [
+        "ORD0001",
+        "ORD0002",
+        "ORD0003",
+        "ORD0004",
+        "ORD0005",
+        "ORD0006",
+        "ORD0007",
+        "ORD0008",
+        "ORD0009",
+        "ORD0010",
+        "ORD0011",
+        "ORD0012",
+        "ORD0013",
+        "ORD0014",
+        "ORD0015",
+        "ORD0016",
+        "ORD0017",
+        "ORD0018",
+        "ORD0019",
+        "ORD0020"
+      ]
+    },
+    "business_impact": {
+      "duplicate_order_count": 500,
+      "affected_product_count": 79,
+      "affected_product_ids_sample": [
+        "PROD001",
+        "PROD002",
+        "PROD003",
+        "PROD004",
+        "PROD005",
+        "PROD006",
+        "PROD007",
+        "PROD008",
+        "PROD009",
+        "PROD010",
+        "PROD011",
+        "PROD013",
+        "PROD014",
+        "PROD015",
+        "PROD016",
+        "PROD017",
+        "PROD018",
+        "PROD019",
+        "PROD020",
+        "PROD021"
+      ],
+      "duplicate_net_order_value_exposure": "185171.38",
+      "dashboard_metrics_at_risk": [
+        "order count",
+        "gross/net sales",
+        "product sales",
+        "average order value"
+      ]
+    },
+    "run_context": {
+      "run_id": "RUN-INC-02",
+      "pipeline_name": "orders_daily_retry",
+      "pipeline_status": "WARNING",
+      "duration_seconds": 540,
+      "source_count": 500,
+      "processed_count": 1000,
+      "rejected_count": 0,
+      "loaded_count": 1000,
+      "failure_stage": null,
+      "failed_task_count": 0,
+      "warning_task_count": 1,
+      "skipped_task_count": 0,
+      "tasks": [
+        {
+          "task_id": "RUN-INC-02-T01",
+          "task_name": "extract",
+          "task_status": "SUCCESS",
+          "duration_seconds": 32,
+          "rows_read": 500,
+          "rows_written": 500
+        },
+        {
+          "task_id": "RUN-INC-02-T02",
+          "task_name": "transform",
+          "task_status": "SUCCESS",
+          "duration_seconds": 49,
+          "rows_read": 500,
+          "rows_written": 500
+        },
+        {
+          "task_id": "RUN-INC-02-T03",
+          "task_name": "retry",
+          "task_status": "WARNING",
+          "duration_seconds": 75,
+          "rows_read": 500,
+          "rows_written": 500
+        },
+        {
+          "task_id": "RUN-INC-02-T04",
+          "task_name": "load",
+          "task_status": "SUCCESS",
+          "duration_seconds": 61,
+          "rows_read": 1000,
+          "rows_written": 1000
+        }
+      ],
+      "logs": [
+        {
+          "timestamp": "2026-12-26T05:27:10Z",
+          "stage": "retry",
+          "severity": "WARNING",
+          "error_code": "RETRY_AFTER_TIMEOUT",
+          "message": "Batch BATCH-20261226-02 was submitted again after timeout; target contains repeated order keys."
+        }
+      ],
+      "failed_quality_checks": [
+        {
+          "rule_name": "unique_order_id",
+          "checked_count": 1000,
+          "failed_count": 500,
+          "status": "FAIL"
+        }
+      ]
+    },
+    "evidence_refs": [
+      "data/raw/data_quality_results.csv#rule_name=unique_order_id",
+      "data/raw/pipeline_logs.csv#error_code=RETRY_AFTER_TIMEOUT",
+      "data/raw/pipeline_runs.csv#run_id=RUN-INC-02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-02-T01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-02-T02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-02-T03",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-02-T04",
+      "data/scenarios/INC-02_Duplicate_Batch/batch_metadata.json",
+      "data/scenarios/INC-02_Duplicate_Batch/retried_batch.csv"
+    ],
+    "notes": [
+      "Duplicate count means excess rows beyond the first row for each order_id.",
+      "The metadata indicates that this batch was attempted twice after a simulated timeout."
+    ]
+  },
+  {
+    "incident_id": "INC-03",
+    "run_id": "RUN-INC-03",
+    "rule_id": "RULE-INC03-PAYMENT-RECONCILIATION",
+    "severity": "HIGH",
+    "status": "DETECTED",
+    "summary": "Payment reconciliation failed: 30 paid orders lack a successful payment, 10 excess successful payment rows exist, and 5 order amounts differ.",
+    "severity_basis": {
+      "affected_count": 45,
+      "scope_count": 500,
+      "affected_rate_percent": 9.0,
+      "severity_reason": "9.0% of the incident scope is affected (High threshold: 2% or more).",
+      "policy": {
+        "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+        "high": "At least 2% of the incident scope is affected.",
+        "medium": "A non-zero issue affects less than 2% of the scope.",
+        "low": "No issue is detected."
+      }
+    },
+    "metrics": {
+      "paid_orders": 500,
+      "payment_rows_total": 510,
+      "successful_payment_rows": 480,
+      "successful_unique_order_refs": 470,
+      "missing_successful_payment_refs": 30,
+      "missing_order_id_sample": [
+        "ORD0471",
+        "ORD0472",
+        "ORD0473",
+        "ORD0474",
+        "ORD0475",
+        "ORD0476",
+        "ORD0477",
+        "ORD0478",
+        "ORD0479",
+        "ORD0480",
+        "ORD0481",
+        "ORD0482",
+        "ORD0483",
+        "ORD0484",
+        "ORD0485",
+        "ORD0486",
+        "ORD0487",
+        "ORD0488",
+        "ORD0489",
+        "ORD0490"
+      ],
+      "duplicate_successful_payment_rows": 10,
+      "duplicate_payment_order_refs": [
+        "ORD0001",
+        "ORD0002",
+        "ORD0003",
+        "ORD0004",
+        "ORD0005",
+        "ORD0006",
+        "ORD0007",
+        "ORD0008",
+        "ORD0009",
+        "ORD0010"
+      ],
+      "mismatched_amount_refs": 5,
+      "mismatched_order_ids": [
+        "ORD0461",
+        "ORD0462",
+        "ORD0463",
+        "ORD0464",
+        "ORD0465"
+      ],
+      "matched_order_amount_difference": "12.50",
+      "expected_paid_amount_total": "185171.38",
+      "successful_payment_amount_total_including_duplicates": "177117.55",
+      "payment_amount_difference_successful_minus_expected": "-8053.83",
+      "orphan_successful_payment_refs": []
+    },
+    "business_impact": {
+      "missing_payment_order_count": 30,
+      "duplicate_successful_payment_rows": 10,
+      "mismatched_payment_order_count": 5,
+      "payment_amount_difference": "-8053.83",
+      "affected_product_count": 35,
+      "affected_product_ids_sample": [
+        "PROD003",
+        "PROD008",
+        "PROD010",
+        "PROD011",
+        "PROD014",
+        "PROD016",
+        "PROD017",
+        "PROD019",
+        "PROD022",
+        "PROD023",
+        "PROD025",
+        "PROD026",
+        "PROD029",
+        "PROD032",
+        "PROD033",
+        "PROD035",
+        "PROD038",
+        "PROD039",
+        "PROD040",
+        "PROD041"
+      ],
+      "dashboard_metrics_at_risk": [
+        "paid order count",
+        "collected revenue",
+        "payment success rate",
+        "revenue reconciliation"
+      ]
+    },
+    "run_context": {
+      "run_id": "RUN-INC-03",
+      "pipeline_name": "payments_reconcile",
+      "pipeline_status": "WARNING",
+      "duration_seconds": 660,
+      "source_count": 500,
+      "processed_count": 500,
+      "rejected_count": 0,
+      "loaded_count": 500,
+      "failure_stage": null,
+      "failed_task_count": 0,
+      "warning_task_count": 1,
+      "skipped_task_count": 0,
+      "tasks": [
+        {
+          "task_id": "RUN-INC-03-T01",
+          "task_name": "extract_orders",
+          "task_status": "SUCCESS",
+          "duration_seconds": 40,
+          "rows_read": 500,
+          "rows_written": 500
+        },
+        {
+          "task_id": "RUN-INC-03-T02",
+          "task_name": "extract_payments",
+          "task_status": "SUCCESS",
+          "duration_seconds": 36,
+          "rows_read": 510,
+          "rows_written": 510
+        },
+        {
+          "task_id": "RUN-INC-03-T03",
+          "task_name": "reconcile",
+          "task_status": "WARNING",
+          "duration_seconds": 24,
+          "rows_read": 500,
+          "rows_written": 470
+        }
+      ],
+      "logs": [
+        {
+          "timestamp": "2026-12-26T05:39:45Z",
+          "stage": "reconcile",
+          "severity": "ERROR",
+          "error_code": "PAYMENT_RECON_MISMATCH",
+          "message": "500 paid orders compared with successful payment references; missing, duplicate and amount-mismatch candidates found."
+        }
+      ],
+      "failed_quality_checks": [
+        {
+          "rule_name": "successful_payment_reference_coverage",
+          "checked_count": 500,
+          "failed_count": 30,
+          "status": "FAIL"
+        },
+        {
+          "rule_name": "duplicate_successful_payment_reference",
+          "checked_count": 480,
+          "failed_count": 10,
+          "status": "FAIL"
+        },
+        {
+          "rule_name": "payment_amount_match",
+          "checked_count": 470,
+          "failed_count": 5,
+          "status": "FAIL"
+        }
+      ]
+    },
+    "evidence_refs": [
+      "data/raw/data_quality_results.csv#rule_name=duplicate_successful_payment_reference",
+      "data/raw/data_quality_results.csv#rule_name=payment_amount_match",
+      "data/raw/data_quality_results.csv#rule_name=successful_payment_reference_coverage",
+      "data/raw/pipeline_logs.csv#error_code=PAYMENT_RECON_MISMATCH",
+      "data/raw/pipeline_runs.csv#run_id=RUN-INC-03",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-03-T01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-03-T02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-03-T03",
+      "data/scenarios/INC-03_Payment_Mismatch/orders_batch.csv",
+      "data/scenarios/INC-03_Payment_Mismatch/payments_batch.csv"
+    ],
+    "notes": [
+      "All 500 orders in this incident fixture are treated as expected paid orders, as specified by the incident scenario.",
+      "Only SUCCESS payments satisfy an order's payment reference; PENDING payments do not.",
+      "For an order with multiple successful payment rows, the first row is used for amount matching and excess rows are counted separately.",
+      "payment_amount_difference_successful_minus_expected includes all successful payment rows, including duplicates; matched_order_amount_difference isolates the five first-row amount mismatches."
+    ]
+  },
+  {
+    "incident_id": "INC-04",
+    "run_id": "RUN-INC-04",
+    "rule_id": "RULE-INC04-SCHEMA-CONTRACT-DRIFT",
+    "severity": "CRITICAL",
+    "status": "DETECTED",
+    "summary": "Schema contract mismatch: 1 expected field(s) are missing, 1 source field(s) are added, and 1 field type(s) changed.",
+    "severity_basis": {
+      "affected_count": 500,
+      "scope_count": 500,
+      "affected_rate_percent": 100.0,
+      "severity_reason": "The schema-validation stage failed, blocking all 500 records from downstream transformation and loading.",
+      "policy": {
+        "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+        "high": "At least 2% of the incident scope is affected.",
+        "medium": "A non-zero issue affects less than 2% of the scope.",
+        "low": "No issue is detected."
+      }
+    },
+    "metrics": {
+      "expected_columns_count": 8,
+      "actual_columns_count": 8,
+      "missing_expected_fields": [
+        "order_date"
+      ],
+      "added_source_fields": [
+        "order_timestamp"
+      ],
+      "type_changed_fields": {
+        "quantity": {
+          "expected": "integer",
+          "actual": "string"
+        }
+      },
+      "possible_rename_detected": true,
+      "schema_affected_rows": 500,
+      "schema_issue_count": 3,
+      "member1_schema_check": {
+        "compatible": false,
+        "invalid_values": {},
+        "duplicate_key_rows": 0
+      }
+    },
+    "business_impact": {
+      "rejected_order_count": 500,
+      "affected_product_count": 79,
+      "affected_product_ids_sample": [
+        "PROD001",
+        "PROD002",
+        "PROD003",
+        "PROD004",
+        "PROD005",
+        "PROD006",
+        "PROD007",
+        "PROD008",
+        "PROD009",
+        "PROD010",
+        "PROD011",
+        "PROD013",
+        "PROD014",
+        "PROD015",
+        "PROD016",
+        "PROD017",
+        "PROD018",
+        "PROD019",
+        "PROD020",
+        "PROD021"
+      ],
+      "dashboard_metrics_at_risk": [
+        "order count",
+        "order date trends",
+        "daily revenue",
+        "quantity-based metrics"
+      ]
+    },
+    "run_context": {
+      "run_id": "RUN-INC-04",
+      "pipeline_name": "orders_ingestion",
+      "pipeline_status": "FAILED",
+      "duration_seconds": 780,
+      "source_count": 500,
+      "processed_count": 0,
+      "rejected_count": 500,
+      "loaded_count": 0,
+      "failure_stage": "schema_validate",
+      "failed_task_count": 1,
+      "warning_task_count": 0,
+      "skipped_task_count": 2,
+      "tasks": [
+        {
+          "task_id": "RUN-INC-04-T01",
+          "task_name": "extract",
+          "task_status": "SUCCESS",
+          "duration_seconds": 28,
+          "rows_read": 500,
+          "rows_written": 500
+        },
+        {
+          "task_id": "RUN-INC-04-T02",
+          "task_name": "schema_validate",
+          "task_status": "FAILED",
+          "duration_seconds": 8,
+          "rows_read": 500,
+          "rows_written": 0
+        },
+        {
+          "task_id": "RUN-INC-04-T03",
+          "task_name": "transform",
+          "task_status": "SKIPPED",
+          "duration_seconds": 0,
+          "rows_read": 0,
+          "rows_written": 0
+        },
+        {
+          "task_id": "RUN-INC-04-T04",
+          "task_name": "load",
+          "task_status": "SKIPPED",
+          "duration_seconds": 0,
+          "rows_read": 0,
+          "rows_written": 0
+        }
+      ],
+      "logs": [
+        {
+          "timestamp": "2026-12-26T05:51:03Z",
+          "stage": "schema_validate",
+          "severity": "ERROR",
+          "error_code": "SCHEMA_DRIFT_02",
+          "message": "Expected order_date field is absent; source field order_timestamp detected. quantity arrived as string instead of integer."
+        }
+      ],
+      "failed_quality_checks": [
+        {
+          "rule_name": "schema_contract_match",
+          "checked_count": 8,
+          "failed_count": 2,
+          "status": "FAIL"
+        }
+      ]
+    },
+    "evidence_refs": [
+      "config/schema_contract.json#tables.orders_batch.csv",
+      "data/raw/data_quality_results.csv#rule_name=schema_contract_match",
+      "data/raw/pipeline_logs.csv#error_code=SCHEMA_DRIFT_02",
+      "data/raw/pipeline_runs.csv#run_id=RUN-INC-04",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T03",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-04-T04",
+      "data/scenarios/INC-04_Schema_Drift/source_schema.json",
+      "data/scenarios/INC-04_Schema_Drift/source_schema_drift.csv"
+    ],
+    "notes": [
+      "A field rename is reported as a missing expected field plus an added source field; the detector does not assume the mapping is safe.",
+      "A compatibility mapping or type conversion must be approved and validated before replay."
+    ]
+  },
+  {
+    "incident_id": "INC-05",
+    "run_id": "RUN-INC-05",
+    "rule_id": "RULE-INC05-LATE-ARRIVAL-WATERMARK",
+    "severity": "CRITICAL",
+    "status": "DETECTED",
+    "summary": "Late-arriving data detected: 20 of 20 arriving records have event dates before the last successful watermark.",
+    "severity_basis": {
+      "affected_count": 20,
+      "scope_count": 20,
+      "affected_rate_percent": 100.0,
+      "severity_reason": "100.0% of the incremental arrival batch is late relative to the watermark (Critical threshold: 50%).",
+      "policy": {
+        "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+        "high": "At least 2% of the incident scope is affected.",
+        "medium": "A non-zero issue affects less than 2% of the scope.",
+        "low": "No issue is detected."
+      }
+    },
+    "metrics": {
+      "input_arrival_records": 20,
+      "late_arrival_records": 20,
+      "event_dates_before_watermark": 20,
+      "arrival_after_cutoff": 20,
+      "arrival_after_watermark": 20,
+      "last_successful_watermark": "2026-12-25T23:59:59Z",
+      "arrival_cutoff": "2026-12-26T00:00:00Z",
+      "late_order_id_sample": [
+        "LATE0001",
+        "LATE0002",
+        "LATE0003",
+        "LATE0004",
+        "LATE0005",
+        "LATE0006",
+        "LATE0007",
+        "LATE0008",
+        "LATE0009",
+        "LATE0010",
+        "LATE0011",
+        "LATE0012",
+        "LATE0013",
+        "LATE0014",
+        "LATE0015",
+        "LATE0016",
+        "LATE0017",
+        "LATE0018",
+        "LATE0019",
+        "LATE0020"
+      ],
+      "late_arrival_rate_percent": 100.0
+    },
+    "business_impact": {
+      "delayed_record_count": 20,
+      "affected_product_count": 18,
+      "affected_product_ids_sample": [
+        "PROD003",
+        "PROD004",
+        "PROD007",
+        "PROD013",
+        "PROD024",
+        "PROD025",
+        "PROD028",
+        "PROD034",
+        "PROD039",
+        "PROD044",
+        "PROD054",
+        "PROD058",
+        "PROD060",
+        "PROD066",
+        "PROD067",
+        "PROD071",
+        "PROD078",
+        "PROD079"
+      ],
+      "late_order_net_value": "5961.97",
+      "dashboard_metrics_at_risk": [
+        "historical order count",
+        "daily revenue by event date",
+        "product sales by day",
+        "historical trend metrics"
+      ]
+    },
+    "run_context": {
+      "run_id": "RUN-INC-05",
+      "pipeline_name": "orders_incremental",
+      "pipeline_status": "WARNING",
+      "duration_seconds": 900,
+      "source_count": 20,
+      "processed_count": 20,
+      "rejected_count": 0,
+      "loaded_count": 20,
+      "failure_stage": null,
+      "failed_task_count": 0,
+      "warning_task_count": 1,
+      "skipped_task_count": 0,
+      "tasks": [
+        {
+          "task_id": "RUN-INC-05-T01",
+          "task_name": "extract_incremental",
+          "task_status": "SUCCESS",
+          "duration_seconds": 16,
+          "rows_read": 20,
+          "rows_written": 20
+        },
+        {
+          "task_id": "RUN-INC-05-T02",
+          "task_name": "watermark_check",
+          "task_status": "WARNING",
+          "duration_seconds": 5,
+          "rows_read": 20,
+          "rows_written": 20
+        },
+        {
+          "task_id": "RUN-INC-05-T03",
+          "task_name": "load_incremental",
+          "task_status": "SUCCESS",
+          "duration_seconds": 21,
+          "rows_read": 20,
+          "rows_written": 20
+        }
+      ],
+      "logs": [
+        {
+          "timestamp": "2026-12-26T06:02:18Z",
+          "stage": "watermark_check",
+          "severity": "WARNING",
+          "error_code": "LATE_ARRIVAL_20",
+          "message": "20 arriving records have event dates earlier than the last successful watermark."
+        }
+      ],
+      "failed_quality_checks": [
+        {
+          "rule_name": "watermark_no_late_arrivals",
+          "checked_count": 20,
+          "failed_count": 20,
+          "status": "FAIL"
+        }
+      ]
+    },
+    "evidence_refs": [
+      "data/raw/data_quality_results.csv#rule_name=watermark_no_late_arrivals",
+      "data/raw/pipeline_logs.csv#error_code=LATE_ARRIVAL_20",
+      "data/raw/pipeline_runs.csv#run_id=RUN-INC-05",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-05-T01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-05-T02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-05-T03",
+      "data/scenarios/INC-05_Late_Arrivals/late_arrivals.csv",
+      "data/scenarios/INC-05_Late_Arrivals/watermark.json"
+    ],
+    "notes": [
+      "A record is counted as late only when its event date is earlier than the last successful watermark AND its arrival timestamp is later than the arrival cutoff.",
+      "The detector identifies candidates; it does not advance the watermark or publish a backfill."
+    ]
+  },
+  {
+    "incident_id": "INC-06",
+    "run_id": "RUN-INC-06",
+    "rule_id": "RULE-INC06-DATA-QUALITY-THRESHOLD",
+    "severity": "HIGH",
+    "status": "DETECTED",
+    "summary": "Data-quality threshold breach: 30 unique rows are invalid; 470 rows pass the four configured checks.",
+    "severity_basis": {
+      "affected_count": 30,
+      "scope_count": 500,
+      "affected_rate_percent": 6.0,
+      "severity_reason": "6.0% of the incident scope is affected (High threshold: 2% or more).",
+      "policy": {
+        "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+        "high": "At least 2% of the incident scope is affected.",
+        "medium": "A non-zero issue affects less than 2% of the scope.",
+        "low": "No issue is detected."
+      }
+    },
+    "metrics": {
+      "input_rows": 500,
+      "invalid_rows_total": 30,
+      "valid_rows": 470,
+      "invalid_order_dates": 10,
+      "missing_customer_keys": 8,
+      "missing_product_keys": 7,
+      "negative_quantities": 5,
+      "threshold_breaches": {
+        "invalid_order_dates": {
+          "actual": 10,
+          "allowed": 0
+        },
+        "missing_customer_keys": {
+          "actual": 8,
+          "allowed": 0
+        },
+        "missing_product_keys": {
+          "actual": 7,
+          "allowed": 0
+        },
+        "negative_quantities": {
+          "actual": 5,
+          "allowed": 0
+        }
+      },
+      "invalid_order_id_sample": [
+        "BAD0001",
+        "BAD0002",
+        "BAD0003",
+        "BAD0004",
+        "BAD0005",
+        "BAD0006",
+        "BAD0007",
+        "BAD0008",
+        "BAD0009",
+        "BAD0010",
+        "BAD0011",
+        "BAD0012",
+        "BAD0013",
+        "BAD0014",
+        "BAD0015",
+        "BAD0016",
+        "BAD0017",
+        "BAD0018",
+        "BAD0019",
+        "BAD0020"
+      ]
+    },
+    "business_impact": {
+      "invalid_order_count": 30,
+      "affected_product_count": 20,
+      "affected_product_ids_sample": [
+        "PROD001",
+        "PROD003",
+        "PROD004",
+        "PROD008",
+        "PROD017",
+        "PROD018",
+        "PROD019",
+        "PROD025",
+        "PROD030",
+        "PROD041",
+        "PROD042",
+        "PROD047",
+        "PROD049",
+        "PROD053",
+        "PROD058",
+        "PROD059",
+        "PROD066",
+        "PROD067",
+        "PROD069",
+        "PROD080"
+      ],
+      "invalid_rows_net_value_reference": "6813.47",
+      "dashboard_metrics_at_risk": [
+        "valid order count",
+        "daily revenue",
+        "product sales",
+        "quantity and inventory analytics"
+      ]
+    },
+    "run_context": {
+      "run_id": "RUN-INC-06",
+      "pipeline_name": "orders_quality",
+      "pipeline_status": "WARNING",
+      "duration_seconds": 1020,
+      "source_count": 500,
+      "processed_count": 500,
+      "rejected_count": 30,
+      "loaded_count": 470,
+      "failure_stage": null,
+      "failed_task_count": 0,
+      "warning_task_count": 1,
+      "skipped_task_count": 0,
+      "tasks": [
+        {
+          "task_id": "RUN-INC-06-T01",
+          "task_name": "extract",
+          "task_status": "SUCCESS",
+          "duration_seconds": 35,
+          "rows_read": 500,
+          "rows_written": 500
+        },
+        {
+          "task_id": "RUN-INC-06-T02",
+          "task_name": "transform",
+          "task_status": "SUCCESS",
+          "duration_seconds": 47,
+          "rows_read": 500,
+          "rows_written": 500
+        },
+        {
+          "task_id": "RUN-INC-06-T03",
+          "task_name": "quality_check",
+          "task_status": "WARNING",
+          "duration_seconds": 13,
+          "rows_read": 500,
+          "rows_written": 470
+        },
+        {
+          "task_id": "RUN-INC-06-T04",
+          "task_name": "load_valid_rows",
+          "task_status": "SUCCESS",
+          "duration_seconds": 42,
+          "rows_read": 470,
+          "rows_written": 470
+        }
+      ],
+      "logs": [
+        {
+          "timestamp": "2026-12-26T06:13:40Z",
+          "stage": "quality_check",
+          "severity": "WARNING",
+          "error_code": "QUALITY_THRESHOLD_BREACH",
+          "message": "Quality thresholds exceeded for invalid dates, missing foreign keys and negative quantities; valid rows isolated from invalid rows."
+        }
+      ],
+      "failed_quality_checks": [
+        {
+          "rule_name": "valid_order_date",
+          "checked_count": 500,
+          "failed_count": 10,
+          "status": "FAIL"
+        },
+        {
+          "rule_name": "customer_foreign_key_present",
+          "checked_count": 500,
+          "failed_count": 8,
+          "status": "FAIL"
+        },
+        {
+          "rule_name": "product_foreign_key_present",
+          "checked_count": 500,
+          "failed_count": 7,
+          "status": "FAIL"
+        },
+        {
+          "rule_name": "quantity_non_negative",
+          "checked_count": 500,
+          "failed_count": 5,
+          "status": "FAIL"
+        }
+      ]
+    },
+    "evidence_refs": [
+      "data/raw/data_quality_results.csv#rule_name=customer_foreign_key_present",
+      "data/raw/data_quality_results.csv#rule_name=product_foreign_key_present",
+      "data/raw/data_quality_results.csv#rule_name=quantity_non_negative",
+      "data/raw/data_quality_results.csv#rule_name=valid_order_date",
+      "data/raw/pipeline_logs.csv#error_code=QUALITY_THRESHOLD_BREACH",
+      "data/raw/pipeline_runs.csv#run_id=RUN-INC-06",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T01",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T02",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T03",
+      "data/raw/pipeline_tasks.csv#task_id=RUN-INC-06-T04",
+      "data/scenarios/INC-06_Quality_Breach/orders_with_quality_breach.csv",
+      "data/scenarios/INC-06_Quality_Breach/quality_thresholds.json"
+    ],
+    "notes": [
+      "The four defect groups are counted by distinct order_id; the dataset design makes them non-overlapping.",
+      "Missing customer/product keys means blank key values in this dataset. No customer or product master table is supplied to test referential existence.",
+      "The invalid_rows_net_value_reference is informational only; invalid rows should be quarantined, not included in trusted financial totals."
+    ]
+  }
+]
