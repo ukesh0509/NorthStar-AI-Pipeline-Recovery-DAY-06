@@ -1,0 +1,8 @@
+INC-01 | CRITICAL | FALLBACK | schema PASS | Partial load detected: 320 of 500 source orders are present in the target; 180 are unconfirmed.
+INC-02 | CRITICAL | FALLBACK | schema PASS | Duplicate batch detected: 1000 rows contain 500 unique order_id values and 500 excess duplicate rows.
+INC-03 | HIGH | FALLBACK | schema PASS | Payment reconciliation failed: 30 paid orders lack a successful payment, 10 excess successful payment rows exist, and 5 order amounts differ.
+INC-04 | CRITICAL | FALLBACK | schema PASS | Schema contract mismatch: 1 expected field(s) are missing, 1 source field(s) are added, and 1 field type(s) changed.
+INC-05 | CRITICAL | FALLBACK | schema PASS | Late-arriving data detected: 20 of 20 arriving records have event dates before the last successful watermark.
+INC-06 | HIGH | FALLBACK | schema PASS | Data-quality threshold breach: 30 unique rows are invalid; 470 rows pass the four configured checks.
+PASS: 6/6 reports; source unchanged; execution NOT_EXECUTED
+Output: reports/member3/ai_incident_reports.json

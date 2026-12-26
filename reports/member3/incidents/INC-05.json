@@ -1,0 +1,26 @@
+{
+  "incident_id": "INC-05",
+  "summary": "Late-arriving data detected: 20 of 20 arriving records have event dates before the last successful watermark.",
+  "evidence_refs": [
+    "data/raw/data_quality_results.csv#rule_name=watermark_no_late_arrivals",
+    "data/raw/pipeline_logs.csv#error_code=LATE_ARRIVAL_20",
+    "data/raw/pipeline_runs.csv#run_id=RUN-INC-05",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-05-T01",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-05-T02",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-05-T03",
+    "data/scenarios/INC-05_Late_Arrivals/late_arrivals.csv",
+    "data/scenarios/INC-05_Late_Arrivals/watermark.json"
+  ],
+  "likely_cause": "Events preceding the successful watermark that arrived after the cutoff suggest delayed upstream delivery and a risk of exclusion from incremental processing.",
+  "recommended_actions": [
+    "Verify the event dates, arrival timestamps, watermark and candidate order IDs.",
+    "After human approval, backfill only missing candidate keys into isolated staging without advancing the watermark.",
+    "Verify the late-record results and duplicate checks; retain the original watermark."
+  ],
+  "risks": [
+    "An unscoped backfill could duplicate historical records or change aggregates.",
+    "The detector does not prove that every late record is absent from the target."
+  ],
+  "confidence": "MEDIUM",
+  "hypothesis_label": "Rule-based fallback hypothesis; verify against deterministic evidence."
+}

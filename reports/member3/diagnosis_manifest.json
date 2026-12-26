@@ -1,0 +1,64 @@
+{
+  "input_sha256": "f4009c01ae1d2d298b248ef6db6ecd43b77a2fb263bd971911c63999f84f31bd",
+  "input_incidents": 6,
+  "requested_mode": "fallback",
+  "reports_validated": 6,
+  "input_unchanged": true,
+  "execution_status": "NOT_EXECUTED",
+  "incidents": [
+    {
+      "incident_id": "INC-01",
+      "mode": "FALLBACK",
+      "reason": "No external model requested",
+      "operation": "replay_batch_to_temporary_target",
+      "allowlisted": true,
+      "requires_human_approval": true,
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "incident_id": "INC-02",
+      "mode": "FALLBACK",
+      "reason": "No external model requested",
+      "operation": "deduplicate_staging_by_order_id",
+      "allowlisted": true,
+      "requires_human_approval": true,
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "incident_id": "INC-03",
+      "mode": "FALLBACK",
+      "reason": "No external model requested",
+      "operation": "reconcile_payment_references",
+      "allowlisted": true,
+      "requires_human_approval": true,
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "incident_id": "INC-04",
+      "mode": "FALLBACK",
+      "reason": "No external model requested",
+      "operation": "apply_approved_schema_mapping_in_staging",
+      "allowlisted": false,
+      "requires_human_approval": true,
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "incident_id": "INC-05",
+      "mode": "FALLBACK",
+      "reason": "No external model requested",
+      "operation": "backfill_late_records_to_staging",
+      "allowlisted": true,
+      "requires_human_approval": true,
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "incident_id": "INC-06",
+      "mode": "FALLBACK",
+      "reason": "No external model requested",
+      "operation": "quarantine_invalid_rows",
+      "allowlisted": true,
+      "requires_human_approval": true,
+      "execution_status": "NOT_EXECUTED"
+    }
+  ]
+}

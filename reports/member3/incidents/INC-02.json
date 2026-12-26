@@ -1,0 +1,27 @@
+{
+  "incident_id": "INC-02",
+  "summary": "Duplicate batch detected: 1000 rows contain 500 unique order_id values and 500 excess duplicate rows.",
+  "evidence_refs": [
+    "data/raw/data_quality_results.csv#rule_name=unique_order_id",
+    "data/raw/pipeline_logs.csv#error_code=RETRY_AFTER_TIMEOUT",
+    "data/raw/pipeline_runs.csv#run_id=RUN-INC-02",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-02-T01",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-02-T02",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-02-T03",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-02-T04",
+    "data/scenarios/INC-02_Duplicate_Batch/batch_metadata.json",
+    "data/scenarios/INC-02_Duplicate_Batch/retried_batch.csv"
+  ],
+  "likely_cause": "The retry-after-timeout log and duplicated business keys suggest the same batch was loaded again without an effective idempotency guard.",
+  "recommended_actions": [
+    "Confirm the retry metadata and compare duplicate rows by order_id.",
+    "After human approval, deduplicate a staging copy; stop on conflicting versions until their canonical record is confirmed.",
+    "Repeat the replay test and verify unique keys and unchanged raw input."
+  ],
+  "risks": [
+    "Selecting the wrong canonical row can discard a legitimate update.",
+    "Do not overwrite the retried source batch."
+  ],
+  "confidence": "MEDIUM",
+  "hypothesis_label": "Rule-based fallback hypothesis; verify against deterministic evidence."
+}

@@ -1,0 +1,17 @@
+test_01_all_six (test_diagnosis.Member3Tests.test_01_all_six) ... ok
+test_02_no_mutation (test_diagnosis.Member3Tests.test_02_no_mutation) ... ok
+test_03_ai_unavailable (test_diagnosis.Member3Tests.test_03_ai_unavailable) ... ok
+test_04_malformed_model_output (test_diagnosis.Member3Tests.test_04_malformed_model_output) ... ok
+test_05_no_model_metrics_override (test_diagnosis.Member3Tests.test_05_no_model_metrics_override) ... ok
+test_06_safe_model_hypothesis (test_diagnosis.Member3Tests.test_06_safe_model_hypothesis) ... ok
+test_07_unsafe_model_output (test_diagnosis.Member3Tests.test_07_unsafe_model_output) ... ok
+test_08_schema_drift_blocked (test_diagnosis.Member3Tests.test_08_schema_drift_blocked) ... ok
+test_09_reject_changed_evidence (test_diagnosis.Member3Tests.test_09_reject_changed_evidence) ... ok
+test_10_reject_extra_model_field (test_diagnosis.Member3Tests.test_10_reject_extra_model_field) ... ok
+test_11_reject_duplicate_input (test_diagnosis.Member3Tests.test_11_reject_duplicate_input) ... ok
+test_12_missing_evidence (test_diagnosis.Member3Tests.test_12_missing_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.011s
+
+OK

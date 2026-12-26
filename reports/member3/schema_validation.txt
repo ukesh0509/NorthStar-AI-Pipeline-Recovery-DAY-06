@@ -1,0 +1,8 @@
+INC-01 PASS: independent schema and input evidence match
+INC-02 PASS: independent schema and input evidence match
+INC-03 PASS: independent schema and input evidence match
+INC-04 PASS: independent schema and input evidence match
+INC-05 PASS: independent schema and input evidence match
+INC-06 PASS: independent schema and input evidence match
+6/6 reports validated. Dashboard compatibility copy byte-identical.
+Member 2 input SHA256: 186f6266480da3a69b17b431be1dfeba8eea72c567fbc97d48a04a392606cca9

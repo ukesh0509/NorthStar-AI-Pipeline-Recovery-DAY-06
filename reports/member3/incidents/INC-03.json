@@ -1,0 +1,28 @@
+{
+  "incident_id": "INC-03",
+  "summary": "Payment reconciliation failed: 30 paid orders lack a successful payment, 10 excess successful payment rows exist, and 5 order amounts differ.",
+  "evidence_refs": [
+    "data/raw/data_quality_results.csv#rule_name=duplicate_successful_payment_reference",
+    "data/raw/data_quality_results.csv#rule_name=payment_amount_match",
+    "data/raw/data_quality_results.csv#rule_name=successful_payment_reference_coverage",
+    "data/raw/pipeline_logs.csv#error_code=PAYMENT_RECON_MISMATCH",
+    "data/raw/pipeline_runs.csv#run_id=RUN-INC-03",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-03-T01",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-03-T02",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-03-T03",
+    "data/scenarios/INC-03_Payment_Mismatch/orders_batch.csv",
+    "data/scenarios/INC-03_Payment_Mismatch/payments_batch.csv"
+  ],
+  "likely_cause": "Missing successful references, repeated successful payments and amount differences suggest a reconciliation integrity problem. Provider-side causes require confirmation.",
+  "recommended_actions": [
+    "Prepare a worklist of missing, duplicate and amount-mismatched references from the deterministic report.",
+    "Request human review and confirm settlement status with the payment-source owner.",
+    "Recalculate reconciliation after verified corrections; never fabricate, delete or alter financial transactions."
+  ],
+  "risks": [
+    "Unverified adjustments could misstate revenue.",
+    "The net variance includes duplicate successful payments; preserve the source ledger."
+  ],
+  "confidence": "MEDIUM",
+  "hypothesis_label": "Rule-based fallback hypothesis; verify against deterministic evidence."
+}
