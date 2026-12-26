@@ -1,0 +1,154 @@
+{
+  "incident_id": "INC-05",
+  "run_id": "RUN-INC-05",
+  "rule_id": "RULE-INC05-LATE-ARRIVAL-WATERMARK",
+  "severity": "CRITICAL",
+  "status": "DETECTED",
+  "summary": "Late-arriving data detected: 20 of 20 arriving records have event dates before the last successful watermark.",
+  "severity_basis": {
+    "affected_count": 20,
+    "scope_count": 20,
+    "affected_rate_percent": 100.0,
+    "severity_reason": "100.0% of the incremental arrival batch is late relative to the watermark (Critical threshold: 50%).",
+    "policy": {
+      "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+      "high": "At least 2% of the incident scope is affected.",
+      "medium": "A non-zero issue affects less than 2% of the scope.",
+      "low": "No issue is detected."
+    }
+  },
+  "metrics": {
+    "input_arrival_records": 20,
+    "late_arrival_records": 20,
+    "event_dates_before_watermark": 20,
+    "arrival_after_cutoff": 20,
+    "arrival_after_watermark": 20,
+    "last_successful_watermark": "2026-12-25T23:59:59Z",
+    "arrival_cutoff": "2026-12-26T00:00:00Z",
+    "late_order_id_sample": [
+      "LATE0001",
+      "LATE0002",
+      "LATE0003",
+      "LATE0004",
+      "LATE0005",
+      "LATE0006",
+      "LATE0007",
+      "LATE0008",
+      "LATE0009",
+      "LATE0010",
+      "LATE0011",
+      "LATE0012",
+      "LATE0013",
+      "LATE0014",
+      "LATE0015",
+      "LATE0016",
+      "LATE0017",
+      "LATE0018",
+      "LATE0019",
+      "LATE0020"
+    ],
+    "late_arrival_rate_percent": 100.0
+  },
+  "business_impact": {
+    "delayed_record_count": 20,
+    "affected_product_count": 18,
+    "affected_product_ids_sample": [
+      "PROD003",
+      "PROD004",
+      "PROD007",
+      "PROD013",
+      "PROD024",
+      "PROD025",
+      "PROD028",
+      "PROD034",
+      "PROD039",
+      "PROD044",
+      "PROD054",
+      "PROD058",
+      "PROD060",
+      "PROD066",
+      "PROD067",
+      "PROD071",
+      "PROD078",
+      "PROD079"
+    ],
+    "late_order_net_value": "5961.97",
+    "dashboard_metrics_at_risk": [
+      "historical order count",
+      "daily revenue by event date",
+      "product sales by day",
+      "historical trend metrics"
+    ]
+  },
+  "run_context": {
+    "run_id": "RUN-INC-05",
+    "pipeline_name": "orders_incremental",
+    "pipeline_status": "WARNING",
+    "duration_seconds": 900,
+    "source_count": 20,
+    "processed_count": 20,
+    "rejected_count": 0,
+    "loaded_count": 20,
+    "failure_stage": null,
+    "failed_task_count": 0,
+    "warning_task_count": 1,
+    "skipped_task_count": 0,
+    "tasks": [
+      {
+        "task_id": "RUN-INC-05-T01",
+        "task_name": "extract_incremental",
+        "task_status": "SUCCESS",
+        "duration_seconds": 16,
+        "rows_read": 20,
+        "rows_written": 20
+      },
+      {
+        "task_id": "RUN-INC-05-T02",
+        "task_name": "watermark_check",
+        "task_status": "WARNING",
+        "duration_seconds": 5,
+        "rows_read": 20,
+        "rows_written": 20
+      },
+      {
+        "task_id": "RUN-INC-05-T03",
+        "task_name": "load_incremental",
+        "task_status": "SUCCESS",
+        "duration_seconds": 21,
+        "rows_read": 20,
+        "rows_written": 20
+      }
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-12-26T06:02:18Z",
+        "stage": "watermark_check",
+        "severity": "WARNING",
+        "error_code": "LATE_ARRIVAL_20",
+        "message": "20 arriving records have event dates earlier than the last successful watermark."
+      }
+    ],
+    "failed_quality_checks": [
+      {
+        "rule_name": "watermark_no_late_arrivals",
+        "checked_count": 20,
+        "failed_count": 20,
+        "status": "FAIL"
+      }
+    ]
+  },
+  "evidence_refs": [
+    "data/raw/data_quality_results.csv#rule_name=watermark_no_late_arrivals",
+    "data/raw/pipeline_logs.csv#error_code=LATE_ARRIVAL_20",
+    "data/raw/pipeline_runs.csv#run_id=RUN-INC-05",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-05-T01",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-05-T02",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-05-T03",
+    "data/scenarios/INC-05_Late_Arrivals/late_arrivals.csv",
+    "data/scenarios/INC-05_Late_Arrivals/watermark.json"
+  ],
+  "notes": [
+    "A record is counted as late only when its event date is earlier than the last successful watermark AND its arrival timestamp is later than the arrival cutoff.",
+    "The detector identifies candidates; it does not advance the watermark or publish a backfill."
+  ]
+}

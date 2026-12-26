@@ -1,0 +1,142 @@
+{
+  "incident_id": "INC-01",
+  "run_id": "RUN-INC-01",
+  "rule_id": "RULE-INC01-PARTIAL-LOAD",
+  "severity": "CRITICAL",
+  "status": "DETECTED",
+  "summary": "Partial load detected: 320 of 500 source orders are present in the target; 180 are unconfirmed.",
+  "severity_basis": {
+    "affected_count": 180,
+    "scope_count": 500,
+    "affected_rate_percent": 36.0,
+    "severity_reason": "The core load stage is FAILED and 180 of 500 source orders are not confirmed in the target.",
+    "policy": {
+      "critical": "Failed core pipeline stage, duplicate rate >= 10%, or >= 50% of an incremental batch is late.",
+      "high": "At least 2% of the incident scope is affected.",
+      "medium": "A non-zero issue affects less than 2% of the scope.",
+      "low": "No issue is detected."
+    }
+  },
+  "metrics": {
+    "source_rows": 500,
+    "loaded_rows": 320,
+    "unique_loaded_order_ids": 320,
+    "missing_order_count": 180,
+    "fixture_unloaded_rows": 180,
+    "fixture_matches_detected_missing_set": true
+  },
+  "business_impact": {
+    "missing_order_count": 180,
+    "affected_product_count": 68,
+    "affected_product_ids_sample": [
+      "PROD001",
+      "PROD002",
+      "PROD003",
+      "PROD004",
+      "PROD005",
+      "PROD006",
+      "PROD007",
+      "PROD008",
+      "PROD010",
+      "PROD011",
+      "PROD013",
+      "PROD014",
+      "PROD016",
+      "PROD017",
+      "PROD018",
+      "PROD019",
+      "PROD020",
+      "PROD021",
+      "PROD022",
+      "PROD023"
+    ],
+    "net_order_value_at_risk": "68222.09",
+    "dashboard_metrics_at_risk": [
+      "order count",
+      "gross/net sales",
+      "product sales",
+      "daily revenue"
+    ]
+  },
+  "run_context": {
+    "run_id": "RUN-INC-01",
+    "pipeline_name": "orders_daily",
+    "pipeline_status": "FAILED",
+    "duration_seconds": 420,
+    "source_count": 500,
+    "processed_count": 500,
+    "rejected_count": 0,
+    "loaded_count": 320,
+    "failure_stage": "load",
+    "failed_task_count": 1,
+    "warning_task_count": 0,
+    "skipped_task_count": 0,
+    "tasks": [
+      {
+        "task_id": "RUN-INC-01-T01",
+        "task_name": "extract",
+        "task_status": "SUCCESS",
+        "duration_seconds": 35,
+        "rows_read": 500,
+        "rows_written": 500
+      },
+      {
+        "task_id": "RUN-INC-01-T02",
+        "task_name": "transform",
+        "task_status": "SUCCESS",
+        "duration_seconds": 52,
+        "rows_read": 500,
+        "rows_written": 500
+      },
+      {
+        "task_id": "RUN-INC-01-T03",
+        "task_name": "validate",
+        "task_status": "SUCCESS",
+        "duration_seconds": 12,
+        "rows_read": 500,
+        "rows_written": 500
+      },
+      {
+        "task_id": "RUN-INC-01-T04",
+        "task_name": "load",
+        "task_status": "FAILED",
+        "duration_seconds": 68,
+        "rows_read": 500,
+        "rows_written": 320
+      }
+    ],
+    "logs": [
+      {
+        "timestamp": "2026-12-26T05:16:20Z",
+        "stage": "load",
+        "severity": "ERROR",
+        "error_code": "LOAD_PARTIAL_180",
+        "message": "Target load stopped after 320 of 500 source rows; 180 rows remain unconfirmed."
+      }
+    ],
+    "failed_quality_checks": [
+      {
+        "rule_name": "source_to_target_count_match",
+        "checked_count": 500,
+        "failed_count": 180,
+        "status": "FAIL"
+      }
+    ]
+  },
+  "evidence_refs": [
+    "data/raw/data_quality_results.csv#rule_name=source_to_target_count_match",
+    "data/raw/pipeline_logs.csv#error_code=LOAD_PARTIAL_180",
+    "data/raw/pipeline_runs.csv#run_id=RUN-INC-01",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T01",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T02",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T03",
+    "data/raw/pipeline_tasks.csv#task_id=RUN-INC-01-T04",
+    "data/scenarios/INC-01_Partial_Load/loaded_partial.csv",
+    "data/scenarios/INC-01_Partial_Load/not_yet_loaded.csv",
+    "data/scenarios/INC-01_Partial_Load/source_orders.csv"
+  ],
+  "notes": [
+    "The detector compares order_id keys in the source and loaded target; the raw input is not modified.",
+    "The not_yet_loaded.csv fixture is cross-checked but is not treated as the source of truth."
+  ]
+}

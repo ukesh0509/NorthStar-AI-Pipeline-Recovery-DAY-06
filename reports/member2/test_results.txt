@@ -1,0 +1,81 @@
+Day 06 Member 2 + Combined Test Results
+Run timestamp (UTC): 2026-12-26T08:04:52+00:00
+Python: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+
+=== python -m unittest discover -s tests/member2 -v ===
+test_all_six_incidents_are_detected (test_detector.Member2IncidentTests.test_all_six_incidents_are_detected) ... ok
+test_all_six_severities_and_policy_basis (test_detector.Member2IncidentTests.test_all_six_severities_and_policy_basis) ... ok
+test_idempotent_repeated_detection_and_checksums (test_detector.Member2IncidentTests.test_idempotent_repeated_detection_and_checksums) ... ok
+test_inc01_partial_load (test_detector.Member2IncidentTests.test_inc01_partial_load) ... ok
+test_inc02_duplicate_retry (test_detector.Member2IncidentTests.test_inc02_duplicate_retry) ... ok
+test_inc03_decimal_exactness_and_variance_breakdown (test_detector.Member2IncidentTests.test_inc03_decimal_exactness_and_variance_breakdown) ... ok
+test_inc03_payment_reconciliation (test_detector.Member2IncidentTests.test_inc03_payment_reconciliation) ... ok
+test_inc04_schema_drift (test_detector.Member2IncidentTests.test_inc04_schema_drift) ... ok
+test_inc05_late_arrivals (test_detector.Member2IncidentTests.test_inc05_late_arrivals) ... ok
+test_inc05_watermark_and_cutoff_fields (test_detector.Member2IncidentTests.test_inc05_watermark_and_cutoff_fields) ... ok
+test_inc06_quality_breach (test_detector.Member2IncidentTests.test_inc06_quality_breach) ... ok
+test_member1_ingestion_integration (test_detector.Member2IncidentTests.test_member1_ingestion_integration) ... ok
+test_single_incident_mode (test_detector.Member2IncidentTests.test_single_incident_mode) ... ok
+test_all_proposals_start_pending_and_require_approval (test_human_review.HumanReviewTests.test_all_proposals_start_pending_and_require_approval) ... ok
+test_allowlist_metadata_matches_pipeline_config (test_human_review.HumanReviewTests.test_allowlist_metadata_matches_pipeline_config) ... ok
+test_approval_records_audit_but_does_not_execute (test_human_review.HumanReviewTests.test_approval_records_audit_but_does_not_execute) ... ok
+test_changed_evidence_invalidates_previous_approval (test_human_review.HumanReviewTests.test_changed_evidence_invalidates_previous_approval) ... ok
+test_detection_does_not_reset_existing_approval (test_human_review.HumanReviewTests.test_detection_does_not_reset_existing_approval) ... ok
+test_inc04_blocked_by_config_allowlist_even_if_approved (test_human_review.HumanReviewTests.test_inc04_blocked_by_config_allowlist_even_if_approved) ... ok
+test_missing_proposal_file_and_unknown_incident_blocked (test_human_review.HumanReviewTests.test_missing_proposal_file_and_unknown_incident_blocked) ... ok
+test_missing_reason_or_approver_is_rejected (test_human_review.HumanReviewTests.test_missing_reason_or_approver_is_rejected) ... ok
+test_recovery_actions_conform_to_json_contract (test_human_review.HumanReviewTests.test_recovery_actions_conform_to_json_contract) ... ok
+test_rejection_blocks_recovery (test_human_review.HumanReviewTests.test_rejection_blocks_recovery) ... ok
+test_second_decision_is_rejected (test_human_review.HumanReviewTests.test_second_decision_is_rejected) ... ok
+test_stale_evidence_fingerprint_rejected_by_gate (test_human_review.HumanReviewTests.test_stale_evidence_fingerprint_rejected_by_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 3.818s
+
+OK
+Exit code: 0
+
+=== python -m unittest discover -s tests -v ===
+test_all_six_incidents_are_detected (member2.test_detector.Member2IncidentTests.test_all_six_incidents_are_detected) ... ok
+test_all_six_severities_and_policy_basis (member2.test_detector.Member2IncidentTests.test_all_six_severities_and_policy_basis) ... ok
+test_idempotent_repeated_detection_and_checksums (member2.test_detector.Member2IncidentTests.test_idempotent_repeated_detection_and_checksums) ... ok
+test_inc01_partial_load (member2.test_detector.Member2IncidentTests.test_inc01_partial_load) ... ok
+test_inc02_duplicate_retry (member2.test_detector.Member2IncidentTests.test_inc02_duplicate_retry) ... ok
+test_inc03_decimal_exactness_and_variance_breakdown (member2.test_detector.Member2IncidentTests.test_inc03_decimal_exactness_and_variance_breakdown) ... ok
+test_inc03_payment_reconciliation (member2.test_detector.Member2IncidentTests.test_inc03_payment_reconciliation) ... ok
+test_inc04_schema_drift (member2.test_detector.Member2IncidentTests.test_inc04_schema_drift) ... ok
+test_inc05_late_arrivals (member2.test_detector.Member2IncidentTests.test_inc05_late_arrivals) ... ok
+test_inc05_watermark_and_cutoff_fields (member2.test_detector.Member2IncidentTests.test_inc05_watermark_and_cutoff_fields) ... ok
+test_inc06_quality_breach (member2.test_detector.Member2IncidentTests.test_inc06_quality_breach) ... ok
+test_member1_ingestion_integration (member2.test_detector.Member2IncidentTests.test_member1_ingestion_integration) ... ok
+test_single_incident_mode (member2.test_detector.Member2IncidentTests.test_single_incident_mode) ... ok
+test_all_proposals_start_pending_and_require_approval (member2.test_human_review.HumanReviewTests.test_all_proposals_start_pending_and_require_approval) ... ok
+test_allowlist_metadata_matches_pipeline_config (member2.test_human_review.HumanReviewTests.test_allowlist_metadata_matches_pipeline_config) ... ok
+test_approval_records_audit_but_does_not_execute (member2.test_human_review.HumanReviewTests.test_approval_records_audit_but_does_not_execute) ... ok
+test_changed_evidence_invalidates_previous_approval (member2.test_human_review.HumanReviewTests.test_changed_evidence_invalidates_previous_approval) ... ok
+test_detection_does_not_reset_existing_approval (member2.test_human_review.HumanReviewTests.test_detection_does_not_reset_existing_approval) ... ok
+test_inc04_blocked_by_config_allowlist_even_if_approved (member2.test_human_review.HumanReviewTests.test_inc04_blocked_by_config_allowlist_even_if_approved) ... ok
+test_missing_proposal_file_and_unknown_incident_blocked (member2.test_human_review.HumanReviewTests.test_missing_proposal_file_and_unknown_incident_blocked) ... ok
+test_missing_reason_or_approver_is_rejected (member2.test_human_review.HumanReviewTests.test_missing_reason_or_approver_is_rejected) ... ok
+test_recovery_actions_conform_to_json_contract (member2.test_human_review.HumanReviewTests.test_recovery_actions_conform_to_json_contract) ... ok
+test_rejection_blocks_recovery (member2.test_human_review.HumanReviewTests.test_rejection_blocks_recovery) ... ok
+test_second_decision_is_rejected (member2.test_human_review.HumanReviewTests.test_second_decision_is_rejected) ... ok
+test_stale_evidence_fingerprint_rejected_by_gate (member2.test_human_review.HumanReviewTests.test_stale_evidence_fingerprint_rejected_by_gate) ... ok
+test_baseline_counts (test_member1.Member1Tests.test_baseline_counts) ... ok
+test_conflicting_duplicates (test_member1.Member1Tests.test_conflicting_duplicates) ... ok
+test_cross_batch_conflicts_and_rollback (test_member1.Member1Tests.test_cross_batch_conflicts_and_rollback) ... ok
+test_demo_scenarios (test_member1.Member1Tests.test_demo_scenarios) ... ok
+test_generator_reproduces_shared_data (test_member1.Member1Tests.test_generator_reproduces_shared_data) ... ok
+test_late_arrivals (test_member1.Member1Tests.test_late_arrivals) ... ok
+test_no_approval (test_member1.Member1Tests.test_no_approval) ... ok
+test_outside_sandbox_blocked (test_member1.Member1Tests.test_outside_sandbox_blocked) ... ok
+test_quality_invalid_values (test_member1.Member1Tests.test_quality_invalid_values) ... ok
+test_run_summary (test_member1.Member1Tests.test_run_summary) ... ok
+test_schema_drift (test_member1.Member1Tests.test_schema_drift) ... ok
+test_shared_asset_hashes (test_member1.Member1Tests.test_shared_asset_hashes) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 6.090s
+
+OK
+Exit code: 0
